@@ -67,7 +67,6 @@ The tree mirrors `$HOME`, so every file goes to the same path under your home di
 | `.config/btop/btop.conf` | btop with a transparent background |
 | `.config/gtk-3.0/translucent.css`, `.config/gtk-4.0/translucent.css` | Translucent windows for every GTK app |
 | `.config/darklyrc` | Translucent menus, toolbars and Dolphin views for every Qt app (Darkly style) |
-| `firefox/` | Translucent Firefox toolbars and tabs; copied by hand, see below |
 | `.local/bin/lock-avatar` | Cuts your account picture into the round lock screen avatar |
 | `.local/bin/cli-deck` | Opens the terminal deck shown at the top |
 | `install.sh` | Copies everything into `$HOME` and backs up what it replaces |
@@ -201,17 +200,14 @@ Apps use the same translucent, blurred look as the terminals by default, includi
 | GTK 4 / libadwaita | `gtk-4.0/translucent.css`, imported last from `gtk.css` | Nautilus, GNOME apps |
 | GTK 3 | `gtk-3.0/translucent.css`, same way | Thunar, pavucontrol |
 | Qt | Darkly opacity settings in `darklyrc` | Dolphin (whole window); other Qt apps get translucent menus, toolbars and tab bars |
-| Firefox | `firefox/userChrome.css` | Tabs and toolbars; pages stay opaque |
 
 The window background keeps 78% of the theme colour; menus and popovers keep 92% so they stay readable. Change the `alpha(..., 0.78)` values in the CSS files, or the `*Opacity` values in `darklyrc`.
 
 Exceptions:
 
-- Electron apps (VS Code, Discord) and apps that draw their own background stay opaque.
+- Firefox, Electron apps (VS Code, Discord) and apps that draw their own background stay opaque. Firefox is left on its own theme on purpose: a see-through page area breaks the colours of sites that assume a white background.
 - Flatpak apps only follow `gtk.css` if they are allowed to read `~/.config/gtk-3.0` and `~/.config/gtk-4.0`.
 - Darkly itself keeps some apps opaque on purpose (its `ForceOpaque` list).
-
-For Firefox, open `about:profiles` and find the root folder of the profile you use. Copy `firefox/userChrome.css` into a `chrome/` folder inside it, append `firefox/user.js` to the profile's `user.js`, and restart Firefox.
 
 ### The terminal deck
 
