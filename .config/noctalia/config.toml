@@ -128,8 +128,9 @@ transition_duration = 1100
 edge_smoothness     = 0.4
 
 # Blurred wallpaper behind niri's overview (niri layer-rule: noctalia-backdrop).
+# Off: niri shows the sharp wallpaper behind the overview instead (Caelestia).
 [backdrop]
-enabled        = true
+enabled        = false
 blur_intensity = 0.65
 tint_intensity = 0.12
 

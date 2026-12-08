@@ -99,7 +99,7 @@ layout {
 // Triggered by Mod+Tab or hot corners. Shows a zoomed-out workspace view.
 // Note: iNiR also has its own app-launcher overlay (Mod+Space).
 overview {
-    zoom 0.62
+    zoom 0.75
 
     // Solid color between workspaces (default: transparent).
     // backdrop-color "#777777"

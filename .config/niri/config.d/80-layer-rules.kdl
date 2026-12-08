@@ -8,10 +8,10 @@
 // (`niri msg layers` lists them).
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Noctalia's blurred, tinted copy of the wallpaper fills the overview backdrop
-// (needs [backdrop] enabled = true in Noctalia's config).
+// The wallpaper itself, sharp and untinted, fills the overview backdrop, as in
+// Caelestia ([backdrop] stays off in Noctalia's config).
 layer-rule {
-    match namespace="^noctalia-backdrop"
+    match namespace="^noctalia-wallpaper$"
     place-within-backdrop true
 }
 

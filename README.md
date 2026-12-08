@@ -53,7 +53,8 @@ Diuji di CachyOS (Arch) dengan **Noctalia v5.6.0**, **niri 26.04**, dan kitty.
 ### Tampilan
 - Palet **Sumi**: hitam tinta dengan satu aksen lavender. Dipakai juga oleh GTK, Qt/KDE, kitty, foot, btop, dan border niri lewat template Noctalia.
 - Panel bermode `glass`, blur niri dengan saturasi 1.35 supaya warna wallpaper tetap terlihat.
-- Animasi niri berbasis spring (pindah workspace, gerak jendela, overview), jendela baru muncul dengan sedikit pantulan.
+- Animasi niri dari setup Caelestia: spring kaku tanpa pantulan (`damping-ratio=1.0`) yang diperlambat `slowdown 1.5`, jadi pindah workspace, overview, dan gerak jendela terasa meluncur halus.
+- Overview (`Mod+Tab` / swipe 4 jari) menampilkan wallpaper tajam tanpa blur di belakang workspace, zoom 0.75.
 - OSD volume dan brightness berupa pil vertikal di tepi kanan.
 
 ### Terminal deck (`Mod+Alt+T`)
