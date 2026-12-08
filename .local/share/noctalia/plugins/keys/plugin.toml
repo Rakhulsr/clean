@@ -1,0 +1,26 @@
+id          = "evee/keys"
+name        = "Keys"
+version     = "1.0.0"
+plugin_api  = 36
+author      = "evee"
+license     = "MIT"
+icon        = "keyboard"
+description = "Searchable keyboard-shortcut sheet. Reads niri's bind file and lists every bind that has a hotkey-overlay-title, grouped by the file's section headers."
+tags        = ["keybinds", "cheatsheet", "niri"]
+
+[[setting]]
+key       = "binds_file"
+type      = "string"
+label_key = "settings.binds_file.label"
+default   = "~/.config/niri/config.d/70-binds.kdl"
+
+# Open with: noctalia msg panel-toggle evee/keys:sheet
+[[panel]]
+id              = "sheet"
+entry           = "sheet.luau"
+width           = 1240
+height          = 740
+placement       = "floating"
+position        = "center"
+open_near_click = false
+keyboard_focus  = "exclusive"

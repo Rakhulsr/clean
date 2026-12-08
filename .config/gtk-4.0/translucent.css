@@ -1,0 +1,31 @@
+/* Translucent GTK 4 / libadwaita windows, like the terminals: the window
+ * background keeps 78% of the theme colour and niri blurs what shows through.
+ * Imported last from gtk.css so it wins over Noctalia's generated noctalia.css.
+ * Remove the @import line in gtk.css to turn it off. */
+
+window.background {
+  background-color: alpha(@window_bg_color, 0.78);
+}
+
+/* Inner surfaces stay clear so only one layer of tint shows. */
+headerbar,
+.top-bar,
+.bottom-bar,
+.navigation-sidebar,
+.sidebar-pane,
+.content-pane,
+.view,
+scrolledwindow > viewport,
+listview,
+columnview,
+gridview,
+textview > text,
+statuspage {
+  background-color: transparent;
+}
+
+/* Menus and popovers float over other content: keep them readable. */
+popover > contents,
+popover > arrow {
+  background-color: alpha(@popover_bg_color, 0.92);
+}

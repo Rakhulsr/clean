@@ -157,11 +157,88 @@ offset_x           = 12
 [lockscreen]
 enabled             = true
 blurred_desktop     = true
-blur_intensity      = 0.7
-tint_intensity      = 0.4
+blur_intensity      = 0.8
+tint_intensity      = 0.45
 tint_color          = "surface"
 transition          = [ "fade", "disc" ]
 transition_duration = 900
+
+# ── Lock screen layout ───────────────────────────────────────────────────────
+# Large clock, the date and a three-day forecast at the top, and a
+# translucent login panel with media and session buttons at the bottom.
+# Coordinates are widget centres in output pixels (1920x1080 here).
+# Preview without locking:
+#   noctalia msg lockscreen-widgets-edit
+[lockscreen_widgets]
+enabled        = true
+schema_version = 2
+widget_order   = [ "lock_time", "lock_date", "lock_weather", "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.widget.lock_time]
+    type       = "clock"
+    output     = "eDP-1"
+    cx         = 960.0
+    cy         = 290.0
+    box_width  = 780.0
+    box_height = 240.0
+
+        [lockscreen_widgets.widget.lock_time.settings]
+        format      = "{:%H:%M}"
+        center_text = true
+        background  = false
+        color       = "on_surface"
+        shadow      = true
+
+    [lockscreen_widgets.widget.lock_date]
+    type       = "clock"
+    output     = "eDP-1"
+    cx         = 960.0
+    cy         = 440.0
+    box_width  = 560.0
+    box_height = 44.0
+
+        [lockscreen_widgets.widget.lock_date.settings]
+        format      = "{:%A, %d %B}"
+        center_text = true
+        background  = false
+        color       = "primary"
+        shadow      = true
+
+    [lockscreen_widgets.widget.lock_weather]
+    type       = "weather"
+    output     = "eDP-1"
+    cx         = 960.0
+    cy         = 535.0
+    box_width  = 0.0
+    box_height = 0.0
+
+        [lockscreen_widgets.widget.lock_weather.settings]
+        background    = false
+        color         = "on_surface_variant"
+        shadow        = true
+        show_forecast = true
+        forecast_days = 3
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    type       = "login_box"
+    output     = "eDP-1"
+    cx         = 960.0
+    cy         = 830.0
+    box_width  = 760.0
+    box_height = 200.0
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        layout               = "regular"
+        background_color     = "surface_container"
+        background_opacity   = 0.55
+        background_radius    = 24.0
+        input_radius         = 14.0
+        input_opacity        = 0.9
+        center_password_text = true
+        show_session_buttons = true
+        show_media           = true
+        show_media_controls  = true
+        show_weather         = false
 
 [weather]
 enabled = true
@@ -446,7 +523,7 @@ widget_order = [ "sumi_time", "sumi_date", "sumi_weather" ]
 # top screen edge and the dashboard drops from the notch; it closes again once
 # the pointer leaves it. The frame drawing itself is off in this rice.
 [plugins]
-enabled = [ "evee/frame" ]
+enabled = [ "evee/frame", "evee/keys", "evee/walls" ]
 
 [plugin_settings."evee/frame"]
 show_frame       = false

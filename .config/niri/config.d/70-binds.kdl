@@ -52,13 +52,14 @@ binds {
     Ctrl+Shift+S hotkey-overlay-title=null { spawn "noctalia" "msg" "screenshot-region"; }
 
     // Wallpaper picker
-    Ctrl+Alt+T hotkey-overlay-title="Wallpaper picker" { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
+    Ctrl+Alt+T hotkey-overlay-title="Wallpaper picker" { spawn "noctalia" "msg" "panel-toggle" "evee/walls:picker"; }
 
     // Noctalia settings
     Mod+Comma hotkey-overlay-title="Noctalia settings" { spawn "noctalia" "msg" "settings-toggle"; }
 
-    // Keybind cheatsheet (this list)
-    Mod+Slash hotkey-overlay-title="Keybind cheatsheet (this list)" { show-hotkey-overlay; }
+    // Keyboard shortcuts: searchable sheet (evee/keys plugin), niri overlay on Shift
+    Mod+Slash hotkey-overlay-title="Keyboard shortcuts (searchable sheet)" { spawn "noctalia" "msg" "panel-toggle" "evee/keys:sheet"; }
+    Mod+Shift+Slash hotkey-overlay-title="niri's own hotkey overlay" { show-hotkey-overlay; }
 
     // Notifications
     Mod+N hotkey-overlay-title="Notifications" { spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications"; }

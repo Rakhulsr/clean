@@ -1,0 +1,39 @@
+/* Translucent GTK 3 windows, like the terminals: the window background keeps
+ * 78% of the theme colour and niri blurs what shows through.
+ * Imported last from gtk.css so it wins over Noctalia's generated noctalia.css.
+ * Remove the @import line in gtk.css to turn it off. */
+
+window.background {
+  background-color: alpha(@window_bg_color, 0.78);
+}
+
+/* Inner surfaces stay clear so only one layer of tint shows. */
+headerbar,
+.titlebar,
+.sidebar,
+.view,
+scrolledwindow > viewport,
+treeview.view,
+iconview,
+textview text,
+placessidebar,
+placessidebar list {
+  background-color: transparent;
+}
+
+/* Menus and popovers float over other content: keep them readable. */
+menu,
+.menu,
+.context-menu,
+popover {
+  background-color: alpha(@popover_bg_color, 0.92);
+}
+
+/* thunar.css paints Thunar solid with more specific selectors. */
+.thunar.background {
+  background: alpha(@window_bg_color, 0.78);
+}
+
+.thunar .frame.standard-view {
+  background-color: alpha(@window_bg_color, 0.35);
+}

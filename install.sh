@@ -21,6 +21,12 @@ done
 sed -i "s|@HOME@|$HOME|g" "$HOME/.config/noctalia/config.toml"
 chmod +x "$HOME/.local/bin/cli-deck"
 
+# Load the translucency layer last, after Noctalia's generated noctalia.css.
+for v in 3.0 4.0; do
+  css="$HOME/.config/gtk-$v/gtk.css"
+  grep -qs 'translucent.css' "$css" || printf '\n@import url("translucent.css");\n' >> "$css"
+done
+
 [ -d "$backup" ] && echo "Old files moved to $backup"
 
 command -v niri >/dev/null && niri validate -c "$HOME/.config/niri/config.kdl" >/dev/null && echo "niri config: OK"

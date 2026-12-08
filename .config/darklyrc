@@ -1,0 +1,9 @@
+[Style]
+MenuOpacity=85
+MenuBarOpacity=78
+ToolBarOpacity=78
+TabBarOpacity=78
+DolphinSidebarOpacity=70
+DolphinViewOpacity=78
+WidgetDrawShadow=false
+ViewDrawFocusIndicator=false

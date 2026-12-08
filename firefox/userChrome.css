@@ -1,0 +1,24 @@
+/* Translucent Firefox chrome (tabs, toolbars, sidebar), like the terminals.
+ * Web pages stay opaque. The tint follows the GTK window colour that
+ * Noctalia sets, at 78%, and niri blurs what shows through.
+ * Needs the two prefs at the end of user.js; delete this file to undo. */
+
+:root {
+  --toolbar-bgcolor: transparent !important;
+  --toolbox-bgcolor: transparent !important;
+  --toolbox-bgcolor-inactive: transparent !important;
+  --tabpanel-background-color: transparent !important;
+  --sidebar-background-color: transparent !important;
+  background-color: color-mix(in srgb, -moz-dialog 78%, transparent) !important;
+}
+
+#navigator-toolbox,
+#titlebar,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar,
+#sidebar-box,
+#sidebar-main,
+#browser {
+  background: transparent !important;
+}

@@ -37,6 +37,10 @@ Tested on CachyOS (Arch) with Noctalia **5.6.0**, niri **26.04** and kitty **0.5
 
 ![The notch bar, full width](docs/screenshots/bar.webp)
 
+**Shortcut sheet** (`Mod+/`). A searchable list of every bind, read from the niri config each time it opens.
+
+![Keyboard shortcut sheet with section cards and keycaps](docs/screenshots/keys.webp)
+
 ## What's in the repo
 
 The tree mirrors `$HOME`, so every file goes to the same path under your home directory.
@@ -46,11 +50,16 @@ The tree mirrors `$HOME`, so every file goes to the same path under your home di
 | `.config/noctalia/config.toml` | The whole shell: bar, trays, panels, OSD, lock screen, theme, plugins |
 | `.config/noctalia/palettes/Sumi.json` | The colour palette, dark and light |
 | `.local/share/noctalia/plugins/frame/` | `evee/frame` plugin: opens the dashboard on hover at the top edge and closes it when the pointer leaves; it can also draw an optional screen frame |
+| `.local/share/noctalia/plugins/keys/` | `evee/keys` plugin: the shortcut sheet panel |
+| `.local/share/noctalia/plugins/walls/` | `evee/walls` plugin: the wallpaper picker panel |
 | `.config/niri/config.kdl`, `config.d/*.kdl` | niri config, split by topic: input, layout, window rules, environment, startup, animations, keybinds, layer rules |
 | `.config/systemd/user/noctalia.service` | Starts Noctalia together with niri |
 | `.config/kitty/kitty.conf` | Translucent kitty; colours come from Noctalia's kitty template |
 | `.config/fastfetch/config.jsonc` | fastfetch with ruled System / Desktop / Uptime sections |
 | `.config/btop/btop.conf` | btop with a transparent background |
+| `.config/gtk-3.0/translucent.css`, `.config/gtk-4.0/translucent.css` | Translucent windows for every GTK app |
+| `.config/darklyrc` | Translucent menus, toolbars and Dolphin views for every Qt app (Darkly style) |
+| `firefox/` | Translucent Firefox toolbars and tabs; copied by hand, see below |
 | `.local/bin/cli-deck` | Opens the terminal deck shown at the top |
 | `install.sh` | Copies everything into `$HOME` and backs up what it replaces |
 
@@ -59,7 +68,7 @@ The tree mirrors `$HOME`, so every file goes to the same path under your home di
 Required:
 
 ```sh
-sudo pacman -S niri kitty fish fastfetch cava btop jq ttf-jetbrains-mono-nerd
+sudo pacman -S niri kitty fish fastfetch cava btop jq imagemagick ttf-jetbrains-mono-nerd
 ```
 
 You also need **Noctalia v5**. Install it the way its [README](https://github.com/noctalia-dev/noctalia) describes for your distro. Check the version with `noctalia --version`.
@@ -142,13 +151,58 @@ The `‹` arrow before each tray opens its full page (Network or Audio) in the c
 
 The privacy dot to their left only appears while an app uses the microphone, camera or screen.
 
+### The shortcut sheet
+
+`Mod+/` opens a panel that lists every niri bind with a `hotkey-overlay-title`, grouped by the `═══` section banners in `70-binds.kdl`. Start typing to filter by description or key. `Esc` closes it. niri's own overlay is still on `Mod+Shift+/`.
+
+The sheet re-reads the bind file each time it opens, so new binds show up without a reload. To list a bind, give it a `hotkey-overlay-title`. To read a different file, set `binds_file` in `[plugin_settings."evee/keys"]`.
+
+### The lock screen
+
+`Mod+Alt+L` locks. The layout is in `[lockscreen_widgets]` in `config.toml`:
+
+- A large clock and the date at the top.
+- A three-day weather forecast under the date.
+- A translucent login panel at the bottom, with media and session buttons.
+
+The desktop behind it is blurred and tinted (`[lockscreen]`).
+
+To move things around without locking, run `noctalia msg lockscreen-widgets-edit`. The editor saves its result to `settings.toml`, which then overrides `config.toml` (see [Troubleshooting](#troubleshooting)). The coordinates assume a 1920x1080 output named `eDP-1`; change `output`, `cx` and `cy` for other screens.
+
+### The wallpaper picker
+
+`Ctrl+Alt+T` opens a grid of every image in the wallpaper folder (`~/Pictures/Wallpapers`). Click one to apply it; the current wallpaper is outlined. Type to filter by file name. The shuffle button picks a random one, and the folder button opens the folder in your file manager.
+
+Thumbnails are made once by `thumbs.sh` with ImageMagick (or ffmpeg) and cached in the plugin's data folder; without either tool the full images are shown, which is slower. Set `columns` in `[plugin_settings."evee/walls"]` to change how many fit in a row.
+
+### Translucent apps
+
+Apps use the same translucent, blurred look as the terminals by default, including apps you install later:
+
+| Toolkit | How | Examples |
+|---|---|---|
+| GTK 4 / libadwaita | `gtk-4.0/translucent.css`, imported last from `gtk.css` | Nautilus, GNOME apps |
+| GTK 3 | `gtk-3.0/translucent.css`, same way | Thunar, pavucontrol |
+| Qt | Darkly opacity settings in `darklyrc` | Dolphin (whole window); other Qt apps get translucent menus, toolbars and tab bars |
+| Firefox | `firefox/userChrome.css` | Tabs and toolbars; pages stay opaque |
+
+The window background keeps 78% of the theme colour; menus and popovers keep 92% so they stay readable. Change the `alpha(..., 0.78)` values in the CSS files, or the `*Opacity` values in `darklyrc`.
+
+Exceptions:
+
+- Electron apps (VS Code, Discord) and apps that draw their own background stay opaque.
+- Flatpak apps only follow `gtk.css` if they are allowed to read `~/.config/gtk-3.0` and `~/.config/gtk-4.0`.
+- Darkly itself keeps some apps opaque on purpose (its `ForceOpaque` list).
+
+For Firefox, open `about:profiles` and find the root folder of the profile you use. Copy `firefox/userChrome.css` into a `chrome/` folder inside it, append `firefox/user.js` to the profile's `user.js`, and restart Firefox.
+
 ### The terminal deck
 
 `Mod+Alt+T` runs `cli-deck`. It moves to the empty workspace at the end and opens three kitty windows: fastfetch stacked over cava on the left, and btop on the right. Close them with `Mod+Q` like any other window.
 
 ### Keybinds
 
-`Mod` is the Super key. `Mod+Slash` shows the full list on screen; the source is `.config/niri/config.d/70-binds.kdl`.
+`Mod` is the Super key. `Mod+/` shows the full, searchable list on screen; the source is `.config/niri/config.d/70-binds.kdl`.
 
 | Keys | Action |
 |---|---|
@@ -161,6 +215,7 @@ The privacy dot to their left only appears while an app uses the microphone, cam
 | `Mod+Comma` | Noctalia settings |
 | `Mod+Shift+Q` | Session and power menu |
 | `Mod+Alt+L` | Lock the screen |
+| `Mod+/` | Shortcut sheet (`Mod+Shift+/` for niri's overlay) |
 | `Mod+T`, `Mod+Return` | Terminal (ghostty) |
 | `Mod+Alt+T` | Terminal deck |
 | `Mod+Tab` | niri overview |
@@ -185,6 +240,8 @@ The privacy dot to their left only appears while an app uses the microphone, cam
 **The dashboard closes while the pointer is on it, or stays open after you leave it.** The leave strips are placed from `dashboard_width` and `dashboard_height`. Set them to the size the dashboard has on your screen, in logical pixels, or increase `leave_margin`.
 
 **Screenshots disappear.** `[shell.screenshot]` pipes each capture to `swash` and doesn't save a file. Without `swash`, set `pipe_to_command = false` and `save_to_file = true`.
+
+**A GTK app is still opaque.** Some apps ship their own CSS with more specific selectors, as Thunar does with `thunar.css`. Add an override for that app at the end of `translucent.css`; the Thunar block there is an example.
 
 **kitty starts without colours.** Noctalia writes `~/.config/kitty/themes/noctalia.conf` when it applies the theme. Open Settings once, or switch the wallpaper, and the file appears.
 
