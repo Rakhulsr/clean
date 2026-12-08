@@ -604,8 +604,13 @@ visualization = "none"
 show_value    = true
 
 [widget.tray]
-peek          = true
-peek_delay_ms = 80
+# Background apps live in a drawer behind one icon; right-click an app to quit it.
+# Hidden while empty. nm-applet/blueman duplicate the network/bluetooth pills.
+drawer           = true
+glyph            = "apps"
+hidden           = [ "nm-applet", "nm_applet", "blueman" ]
+drawer_columns   = 4
+drawer_item_size = 22
 
 [widget.media]
 peek               = true
