@@ -1,0 +1,11 @@
+{
+  "settings.thickness.label": "Frame thickness",
+  "settings.radius.label": "Inner corner radius",
+  "settings.color.label": "Frame color (role or hex)",
+  "settings.trigger_width.label": "Dashboard hot edge width (0 disables)",
+  "settings.trigger_delay_ms.label": "Dashboard hover delay (ms)",
+  "settings.dashboard_width.label": "Dashboard width (px) for close-on-leave",
+  "settings.dashboard_height.label": "Dashboard height (px) for close-on-leave",
+  "settings.leave_margin.label": "Close-on-leave margin around the dashboard (px)",
+  "settings.show_frame.label": "Draw the screen frame"
+}

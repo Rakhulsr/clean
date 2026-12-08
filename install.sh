@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Copy these dotfiles into $HOME. Every file that would be overwritten is moved
+# to ~/.dotfiles-backup/<timestamp>/ first, so the install can be undone.
+set -euo pipefail
+
+src="$(cd "$(dirname "$0")" && pwd)"
+backup="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+
+cd "$src"
+find .config .local -type f | while read -r f; do
+  dest="$HOME/$f"
+  if [ -e "$dest" ]; then
+    mkdir -p "$backup/$(dirname "$f")"
+    mv "$dest" "$backup/$f"
+  fi
+  mkdir -p "$(dirname "$dest")"
+  cp "$f" "$dest"
+done
+
+# Absolute paths the shell needs (Noctalia does not expand ~ in this key).
+sed -i "s|@HOME@|$HOME|g" "$HOME/.config/noctalia/config.toml"
+chmod +x "$HOME/.local/bin/cli-deck"
+
+[ -d "$backup" ] && echo "Old files moved to $backup"
+
+command -v niri >/dev/null && niri validate -c "$HOME/.config/niri/config.kdl" >/dev/null && echo "niri config: OK"
+command -v noctalia >/dev/null && noctalia config validate | tail -1
+
+echo
+echo "Next:"
+echo "  systemctl --user daemon-reload"
+echo "  systemctl --user enable noctalia.service   # starts with niri"
+echo "  log out and back in to niri"

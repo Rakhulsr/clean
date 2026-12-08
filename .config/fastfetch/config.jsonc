@@ -1,0 +1,36 @@
+// Sumi deck: logo left, three ruled sections (System / Desktop / Uptime) right.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "small",
+    "padding": { "top": 1, "left": 2, "right": 4 },
+    "color": { "1": "magenta", "2": "magenta" }
+  },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "magenta", "title": "magenta" },
+    "key": { "width": 3 }
+  },
+  "modules": [
+    "break",
+    { "type": "custom", "format": "\u001b[35m──── System ───────────────────────────\u001b[0m" },
+    { "type": "os",       "key": "" },
+    { "type": "kernel",   "key": "" },
+    { "type": "host",     "key": "󰌢" },
+    { "type": "packages", "key": "󰏖" },
+    { "type": "cpu",      "key": "", "showPeCoreCount": false },
+    { "type": "gpu",      "key": "󰢮" },
+    { "type": "memory",   "key": "" },
+    { "type": "disk",     "key": "󰋊", "folders": "/" },
+    "break",
+    { "type": "custom", "format": "\u001b[35m──── Desktop ──────────────────────────\u001b[0m" },
+    { "type": "wm",       "key": "" },
+    { "type": "shell",    "key": "" },
+    { "type": "terminal", "key": "" },
+    "break",
+    { "type": "custom", "format": "\u001b[35m──── Uptime ───────────────────────────\u001b[0m" },
+    { "type": "uptime",   "key": "󰅐" },
+    "break",
+    { "type": "colors", "symbol": "circle", "paddingLeft": 2 }
+  ]
+}

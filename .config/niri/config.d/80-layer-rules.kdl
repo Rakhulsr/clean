@@ -1,0 +1,54 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// 80 — Layer rules
+// ─────────────────────────────────────────────────────────────────────────────
+// Docs: https://niri-wm.github.io/niri/Configuration:-Layer-Rules
+//
+// Layer-shell surfaces are used by bars, panels, wallpaper renderers, and
+// overlays. The Noctalia shell names its surfaces "noctalia-<name>"
+// (`niri msg layers` lists them).
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Noctalia's blurred, tinted copy of the wallpaper fills the overview backdrop
+// (needs [backdrop] enabled = true in Noctalia's config).
+layer-rule {
+    match namespace="^noctalia-backdrop"
+    place-within-backdrop true
+}
+
+// Frosted glass on the bar, panels, toasts and OSD: blur what is really behind
+// them (xray false), not just the wallpaper.
+layer-rule {
+    match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+    background-effect {
+        xray false
+    }
+}
+
+layer-rule {
+    match namespace="noctalia-window-switcher"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// ── Examples ────────────────────────────────────────────────────────────────
+// Make a specific layer surface semi-transparent:
+// layer-rule {
+//     match namespace="waybar"
+//     opacity 0.9
+// }
+//
+// Block a layer surface from screen capture:
+// layer-rule {
+//     match namespace="some-private-overlay"
+//     block-out-from "screencast"
+// }
+
+// Niri's blur behind surfaces that ask for it (iRiS glass set to Blur).
+blur {
+    passes 3
+    offset 4.0
+    noise 0.025
+    saturation 1.35
+}

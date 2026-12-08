@@ -1,0 +1,139 @@
+id          = "evee/frame"
+name        = "Frame"
+version     = "1.0.0"
+plugin_api  = 36
+author      = "evee"
+license     = "MIT"
+icon        = "border-outer"
+description = "Caelestia-style screen frame: a thin solid border on the edges the bar does not cover, with rounded inner corners. Click-through. Hovering the top edge drops the dashboard (Control Center)."
+tags        = ["frame", "border", "decoration"]
+
+[[setting]]
+key       = "show_frame"
+type      = "bool"
+label_key = "settings.show_frame.label"
+default   = true
+
+[[setting]]
+key       = "thickness"
+type      = "int"
+label_key = "settings.thickness.label"
+default   = 10
+min       = 2
+max       = 40
+
+[[setting]]
+key       = "radius"
+type      = "int"
+label_key = "settings.radius.label"
+default   = 22
+min       = 0
+max       = 64
+
+[[setting]]
+key       = "color"
+type      = "string"
+label_key = "settings.color.label"
+default   = "surface"
+
+[[setting]]
+key       = "trigger_width"
+type      = "int"
+label_key = "settings.trigger_width.label"
+default   = 420
+min       = 0
+max       = 2000
+
+[[setting]]
+key       = "trigger_delay_ms"
+type      = "int"
+label_key = "settings.trigger_delay_ms.label"
+default   = 150
+min       = 0
+max       = 2000
+
+[[setting]]
+key       = "dashboard_width"
+type      = "int"
+label_key = "settings.dashboard_width.label"
+default   = 860
+min       = 100
+max       = 4000
+
+[[setting]]
+key       = "dashboard_height"
+type      = "int"
+label_key = "settings.dashboard_height.label"
+default   = 540
+min       = 100
+max       = 4000
+
+[[setting]]
+key       = "leave_margin"
+type      = "int"
+label_key = "settings.leave_margin.label"
+default   = 24
+min       = 0
+max       = 400
+
+[[layer]]
+id             = "frame"
+entry          = "frame.luau"
+layer          = "top"
+anchors        = ["top", "bottom", "left", "right"]
+exclusive_zone = -1
+keyboard       = "none"
+click_through  = true
+visible        = true
+
+# Invisible hot strip over the middle of the top frame edge.
+[[layer]]
+id             = "dashboard_trigger"
+entry          = "trigger.luau"
+layer          = "overlay"
+anchors        = ["top"]
+width          = 420
+height         = 10
+exclusive_zone = -1
+keyboard       = "none"
+click_through  = false
+visible        = true
+
+# Leave-catcher: shown only while a hover-opened dashboard is up. Covers the
+# left of the screen outside the dashboard; the pointer entering it closes the
+# dashboard. Sized by trigger.luau.
+[[layer]]
+id             = "catch_left"
+entry          = "catch.luau"
+layer          = "overlay"
+anchors        = ["top", "bottom", "left"]
+exclusive_zone = -1
+keyboard       = "none"
+click_through  = false
+visible        = false
+
+# Leave-catcher: shown only while a hover-opened dashboard is up. Covers the
+# right of the screen outside the dashboard; the pointer entering it closes the
+# dashboard. Sized by trigger.luau.
+[[layer]]
+id             = "catch_right"
+entry          = "catch.luau"
+layer          = "overlay"
+anchors        = ["top", "bottom", "right"]
+exclusive_zone = -1
+keyboard       = "none"
+click_through  = false
+visible        = false
+
+# Leave-catcher: shown only while a hover-opened dashboard is up. Covers the
+# bottom of the screen outside the dashboard; the pointer entering it closes the
+# dashboard. Sized by trigger.luau.
+[[layer]]
+id             = "catch_bottom"
+entry          = "catch.luau"
+layer          = "overlay"
+anchors        = ["bottom", "left", "right"]
+exclusive_zone = -1
+keyboard       = "none"
+click_through  = false
+visible        = false
