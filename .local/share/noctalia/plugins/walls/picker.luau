@@ -1,6 +1,6 @@
 --!nonstrict
--- Wallpaper picker: one row of thumbnails that loops. The arrows (buttons or
--- the Left/Right keys) move the cursor; past either end the row wraps around.
+-- Wallpaper picker: one row of thumbnails that loops. The Left/Right keys move
+-- the cursor; past either end the row wraps around.
 -- Click a thumbnail or press Enter to apply. thumbs.sh lists the folder and
 -- makes the thumbnails off the script VM, so opening stays cheap.
 
@@ -72,7 +72,6 @@ end
 
 local function render()
   local n, v = #shown, visibleCount()
-  local looping = n > v
 
   local body
   if loading then
@@ -90,27 +89,16 @@ local function render()
       }),
     })
   else
-    -- Panel width minus the host inset, our padding, the two arrow buttons and
-    -- the gaps; 8 px slack for rounding.
+    -- Panel width minus the host inset, our padding and the gaps; 8 px slack.
     local columns = noctalia.getConfig("columns") or 4
-    local cardW = math.floor((PANEL_W - 52 - 2 * 44 - 14 * (columns + 1) - 8) / columns)
+    local cardW = math.floor((PANEL_W - 52 - 14 * (columns - 1) - 8) / columns)
     local thumbH = math.floor((cardW - 6) * 9 / 16)
     local cards = {}
     for k = 0, v - 1 do
       local index = (first - 1 + k) % n + 1
       table.insert(cards, card(shown[index], index, cardW, thumbH))
     end
-    body = ui.row({ flexGrow = 1, align = "center", justify = "center", gap = 14 }, {
-      ui.button({
-        glyph = "chevron-left", variant = "ghost", controlSize = "lg",
-        enabled = looping, tooltip = "Previous", onClick = "onPrev",
-      }),
-      ui.row({ gap = 14, align = "start" }, cards),
-      ui.button({
-        glyph = "chevron-right", variant = "ghost", controlSize = "lg",
-        enabled = looping, tooltip = "Next", onClick = "onNext",
-      }),
-    })
+    body = ui.row({ flexGrow = 1, align = "center", justify = "center", gap = 14 }, cards)
   end
 
   panel.render(ui.column({ flexGrow = 1, padding = 6, gap = 14, align = "stretch" }, {
@@ -184,8 +172,6 @@ local function load()
   end)
 end
 
-function onPrev() move(-1) end
-function onNext() move(1) end
 
 function onKey(chord, pressed)
   if pressed == false or pressed == "false" then return end
