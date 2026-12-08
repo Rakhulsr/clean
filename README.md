@@ -1,90 +1,86 @@
 # clean
 
-Dotfiles **Noctalia v5 + niri** yang ringkas: bar notch tembus pandang dengan blur, tray yang terlipat, dashboard yang turun saat kursor menyentuh tepi atas layar (seperti notch Caelestia), palet tinta-lavender **Sumi**, dan satu workspace "terminal deck".
+Dotfiles for [Noctalia](https://github.com/noctalia-dev/noctalia) v5 on the [niri](https://github.com/YaLTeR/niri) compositor. A small notch bar on top, a dashboard that drops when the pointer touches the top edge, ink-black and lavender colours, and translucent terminals.
 
-Diuji di CachyOS (Arch) dengan **Noctalia v5.6.0**, **niri 26.04**, dan kitty.
+![Terminal deck: fastfetch, cava and btop on one workspace](docs/screenshots/deck.webp)
 
----
+Tested on CachyOS (Arch) with Noctalia **5.6.0**, niri **26.04** and kitty **0.51** on a 1920x1080 laptop screen. The shell config is written for Noctalia v5's TOML format.
 
-## Isi
+## Contents
 
-| Path | Isi |
+- [Screenshots](#screenshots)
+- [What's in the repo](#whats-in-the-repo)
+- [Requirements](#requirements)
+- [Install](#install)
+- [Adjust for your machine](#adjust-for-your-machine)
+- [Using it](#using-it)
+- [Customising](#customising)
+- [Troubleshooting](#troubleshooting)
+- [Uninstall](#uninstall)
+- [Credits](#credits)
+
+## Screenshots
+
+**Desktop.** Nothing on the wallpaper; the bar only takes the middle 84% of the top edge.
+
+![Empty desktop with the notch bar](docs/screenshots/desktop.webp)
+
+**Dashboard.** Opens on hover and sits flush against the bar.
+
+![Control center hanging from the bar](docs/screenshots/dashboard.webp)
+
+**Overview** (`Mod+Tab` or a four-finger swipe). The wallpaper stays sharp behind the workspaces.
+
+![niri overview zoomed out over the wallpaper](docs/screenshots/overview.webp)
+
+**Bar.** On the left: workspaces and the system monitor group. In the middle: the clock and audio visualiser. On the right: the network tray, the sound and display tray, battery and power.
+
+![The notch bar, full width](docs/screenshots/bar.webp)
+
+## What's in the repo
+
+The tree mirrors `$HOME`, so every file goes to the same path under your home directory.
+
+| Path | What it does |
 |---|---|
-| `.config/noctalia/config.toml` | Seluruh desain shell: bar, tray, panel, OSD, lockscreen, tema, plugin |
-| `.config/noctalia/palettes/Sumi.json` | Palet warna kustom (varian gelap dan terang) |
-| `.local/share/noctalia/plugins/frame/` | Plugin `evee/frame`: hover tepi atas untuk membuka dashboard, tutup otomatis saat kursor keluar, dan frame layar opsional |
-| `.config/niri/` | Config niri dipecah per bagian di `config.d/` (input, layout, window rules, environment, startup, animasi, keybind, layer rules) |
-| `.config/systemd/user/noctalia.service` | Menjalankan Noctalia bersama niri |
-| `.config/kitty/kitty.conf` | Kitty tembus pandang (warna dari template Noctalia) |
-| `.config/fastfetch/config.jsonc` | Fastfetch dengan bagian System / Desktop / Uptime bergaris |
-| `.config/btop/btop.conf` | btop dengan latar transparan dan tema Noctalia |
-| `.local/bin/cli-deck` | Membuka terminal deck (fastfetch, cava, btop) di workspace kosong |
-| `install.sh` | Menyalin semua file ke `$HOME`, dengan backup otomatis |
+| `.config/noctalia/config.toml` | The whole shell: bar, trays, panels, OSD, lock screen, theme, plugins |
+| `.config/noctalia/palettes/Sumi.json` | The colour palette, dark and light |
+| `.local/share/noctalia/plugins/frame/` | `evee/frame` plugin: opens the dashboard on hover at the top edge and closes it when the pointer leaves; it can also draw an optional screen frame |
+| `.config/niri/config.kdl`, `config.d/*.kdl` | niri config, split by topic: input, layout, window rules, environment, startup, animations, keybinds, layer rules |
+| `.config/systemd/user/noctalia.service` | Starts Noctalia together with niri |
+| `.config/kitty/kitty.conf` | Translucent kitty; colours come from Noctalia's kitty template |
+| `.config/fastfetch/config.jsonc` | fastfetch with ruled System / Desktop / Uptime sections |
+| `.config/btop/btop.conf` | btop with a transparent background |
+| `.local/bin/cli-deck` | Opens the terminal deck shown at the top |
+| `install.sh` | Copies everything into `$HOME` and backs up what it replaces |
 
----
+## Requirements
 
-## Fitur
-
-### Bar (notch)
-- Menempel di tepi atas dengan sudut cekung, lebar 84% layar, opacity 0.3 dengan blur compositor.
-- **Kiri:** pil workspace + judul jendela aktif, lalu grup monitor (gauge CPU; RAM dan suhu GPU terbuka saat di-hover).
-- **Tengah:** media, jam, visualizer audio.
-- **Kanan:**
-  - indikator privasi (hanya muncul saat mic, kamera, atau layar sedang dipakai)
-  - `‹ wifi`: hover untuk bluetooth; wifi menampilkan perisai saat VPN aktif
-  - `‹ volume`: hover untuk mikrofon, brightness, night light, caffeine
-  - baterai, notifikasi, tombol power
-- Klik panah `‹` untuk membuka halaman lengkapnya (Network atau Audio) di control center.
-
-### Dashboard ala Caelestia
-- Arahkan kursor ke **tepi paling atas layar, bagian tengah**, dan tunggu sekitar 150 ms. Dashboard (control center) turun dari notch dan menempel rata dengan bar.
-- Dashboard menutup sendiri begitu kursor keluar darinya.
-- Dijalankan oleh plugin `evee/frame`. Pengaturannya ada di `[plugin_settings."evee/frame"]`:
-
-| Key | Default | Fungsi |
-|---|---|---|
-| `trigger_width` | `420` | Lebar area hover di tepi atas (px). `0` mematikan |
-| `trigger_delay_ms` | `150` | Lama kursor harus diam sebelum dashboard terbuka |
-| `dashboard_width` / `dashboard_height` | `740` / `590` | Ukuran dashboard, dipakai untuk mendeteksi kursor keluar |
-| `leave_margin` | `24` | Jarak di sekitar dashboard sebelum dianggap keluar |
-| `show_frame` | `false` | `true` menggambar frame layar tipis ala Caelestia |
-| `thickness` / `radius` / `color` | `10` / `22` / `surface` | Bentuk frame (jika `show_frame = true`) |
-
-### Tampilan
-- Palet **Sumi**: hitam tinta dengan satu aksen lavender. Dipakai juga oleh GTK, Qt/KDE, kitty, foot, btop, dan border niri lewat template Noctalia.
-- Panel bermode `glass`, blur niri dengan saturasi 1.35 supaya warna wallpaper tetap terlihat.
-- Animasi niri dari setup Caelestia: spring kaku tanpa pantulan (`damping-ratio=1.0`) yang diperlambat `slowdown 1.5`, jadi pindah workspace, overview, dan gerak jendela terasa meluncur halus.
-- Overview (`Mod+Tab` / swipe 4 jari) menampilkan wallpaper tajam tanpa blur di belakang workspace, zoom 0.75.
-- OSD volume dan brightness berupa pil vertikal di tepi kanan.
-
-### Terminal deck (`Mod+Alt+T`)
-Membuka workspace kosong berisi fastfetch di atas cava (kiri) dan btop (kanan). Semua jendela kitty tembus pandang dengan blur.
-
----
-
-## Kebutuhan
-
-Wajib:
+Required:
 
 ```sh
-sudo pacman -S niri kitty fastfetch cava btop jq ttf-jetbrains-mono-nerd
+sudo pacman -S niri kitty fish fastfetch cava btop jq ttf-jetbrains-mono-nerd
 ```
 
-Plus **Noctalia v5** (paket `noctalia`, lihat [dokumentasi Noctalia](https://github.com/noctalia-dev/noctalia) untuk cara instalasinya di distro kamu).
+You also need **Noctalia v5**. Install it the way its [README](https://github.com/noctalia-dev/noctalia) describes for your distro. Check the version with `noctalia --version`.
 
-Opsional (dipakai oleh keybind atau environment di config ini):
+Optional. Each package is referenced somewhere in the config; leave out the ones you don't use and change the matching line instead.
 
-| Paket | Dipakai untuk |
-|---|---|
-| `ghostty` | Terminal utama (`Mod+T`, `Mod+Return`) |
-| `nautilus` | File manager (`Super+E`) |
-| `firefox` | Browser (`Super+W`) |
-| `darkly-bin` (AUR) | Gaya Qt (`QT_STYLE_OVERRIDE=Darkly` di `40-environment.kdl`) |
-| `capitaine-cursors` | Tema kursor |
+| Package | Used by | Where to change it |
+|---|---|---|
+| `ghostty` | `Mod+T`, `Mod+Return` | `70-binds.kdl` |
+| `nautilus` | `Super+E` | `70-binds.kdl` |
+| `firefox` | `Super+W` | `70-binds.kdl` |
+| `capitaine-cursors` | cursor theme | `10-input-and-cursor.kdl` |
+| `darkly-bin` (AUR) | Qt widget style | `QT_STYLE_OVERRIDE` in `40-environment.kdl` |
+| `swash` | receives screenshots | `[shell.screenshot]` in `config.toml`, see [Troubleshooting](#troubleshooting) |
 
----
+kitty starts `fish` (`shell fish` in `kitty.conf`). If you use another shell, change or delete that line.
 
-## Instalasi
+## Install
+
+> [!WARNING]
+> `install.sh` replaces your existing niri, Noctalia, kitty, fastfetch and btop configs. Every replaced file is moved to `~/.dotfiles-backup/<timestamp>/` first, so you can restore it. Read the script before running it: it is about 30 lines long.
 
 ```sh
 git clone https://github.com/Rakhulsr/clean.git
@@ -92,68 +88,114 @@ cd clean
 ./install.sh
 ```
 
-`install.sh` akan:
-1. Menyalin semua file di `.config/` dan `.local/` ke `$HOME`.
-2. Memindahkan file lama yang tertimpa ke `~/.dotfiles-backup/<waktu>/`.
-3. Mengisi path wallpaper dengan `$HOME` kamu.
-4. Memvalidasi config niri dan Noctalia.
+The script does four things:
 
-Lalu aktifkan Noctalia dan login ulang ke niri:
+1. Copies every file under `.config/` and `.local/` to the same path in `$HOME`.
+2. Moves each file it would overwrite into the backup folder first.
+3. Writes your home path into the wallpaper directory setting, because Noctalia does not expand `~` there.
+4. Runs `niri validate` and `noctalia config validate`, and prints the result.
+
+Then enable the shell and log in to niri again:
 
 ```sh
 systemctl --user daemon-reload
 systemctl --user enable noctalia.service
 ```
 
-Taruh wallpaper di `~/Pictures/Wallpapers`, lalu pilih lewat `Ctrl+Alt+T`.
+Put your wallpapers in `~/Pictures/Wallpapers` and pick one with `Ctrl+Alt+T`.
 
-### Sesuaikan dengan perangkatmu
-- **Monitor:** `config.d/10-input-and-cursor.kdl` mengunci `eDP-1` ke `1920x1080@144`. Ganti atau hapus blok `output` itu (cek nama monitor dengan `niri msg outputs`).
-- **Input:** touchpad dan keyboard ada di `10-input-and-cursor.kdl` dan `90-user-extra.kdl`.
-- **Screenshot:** `[shell.screenshot]` mengirim hasil ke `swash` tanpa menyimpan file. Kalau `swash` tidak terpasang, set `pipe_to_command = false` dan `save_to_file = true`.
+## Adjust for your machine
 
-### Uninstall
-Hapus file yang disalin, lalu kembalikan isi `~/.dotfiles-backup/<waktu>/` ke `$HOME`.
+Fix these before your first login if your hardware differs:
 
----
+- **Monitor.** `config.kdl` sets `output "eDP-1"` to `1920x1080@144`. Run `niri msg outputs` to see your output names and modes, then change or delete that block.
+- **Keyboard and touchpad.** Edit `config.d/10-input-and-cursor.kdl`. The keyboard layout is `us`.
+- **Screen size.** The plugin's `dashboard_width` and `dashboard_height` (740 x 590) match the dashboard at 1080p with `ui_scale = 1.05`. If the dashboard closes while the pointer is still on it, see [Troubleshooting](#troubleshooting).
 
-## Keybind utama
+## Using it
 
-| Tombol | Aksi |
+### The dashboard
+
+Rest the pointer on the very top edge of the screen, in the middle, for about 150 ms. The control center drops from the bar. Move the pointer off it and it closes again.
+
+How it works: the `evee/frame` plugin places an invisible 420 px strip on the top edge. When the pointer stays on it, the plugin runs `noctalia msg panel-open control-center`. It then shows three invisible strips around the open dashboard. When the pointer enters one of them, the plugin closes the panel. Clicking the bar or pressing `Super+G` still works as usual.
+
+Plugin settings live in `[plugin_settings."evee/frame"]` in `config.toml`:
+
+| Key | Value here | Meaning |
+|---|---|---|
+| `trigger_width` | `420` | Width of the hover strip in px; `0` turns hover-to-open off |
+| `trigger_delay_ms` | `150` | How long the pointer must rest before the dashboard opens |
+| `dashboard_width`, `dashboard_height` | `740`, `590` | Size of the dashboard, used to place the leave strips |
+| `leave_margin` | `24` | Extra space around the dashboard that still counts as "on it" |
+| `show_frame` | `false` | `true` draws a thin border around the screen edges |
+| `thickness`, `radius`, `color` | `10`, `22`, `surface` | Shape of that border |
+
+### The trays
+
+The two groups on the right of the bar fold to one icon each:
+
+- **Network tray:** shows Wi-Fi when folded, which turns into a shield while a VPN is up. Hover over it to show Bluetooth.
+- **Sound and display tray:** shows volume when folded. Hover over it to show the microphone, brightness, night light and caffeine.
+
+The `‹` arrow before each tray opens its full page (Network or Audio) in the control center.
+
+The privacy dot to their left only appears while an app uses the microphone, camera or screen.
+
+### The terminal deck
+
+`Mod+Alt+T` runs `cli-deck`. It moves to the empty workspace at the end and opens three kitty windows: fastfetch stacked over cava on the left, and btop on the right. Close them with `Mod+Q` like any other window.
+
+### Keybinds
+
+`Mod` is the Super key. `Mod+Slash` shows the full list on screen; the source is `.config/niri/config.d/70-binds.kdl`.
+
+| Keys | Action |
 |---|---|
-| `Mod+Space` | Launcher |
+| `Mod+Space` | App launcher |
 | `Super+G` | Control center |
-| `Mod+Shift+D` | Dashboard: media |
-| `Mod+N` | Notifikasi |
-| `Mod+V` | Riwayat clipboard |
-| `Ctrl+Alt+T` | Pemilih wallpaper |
-| `Mod+Shift+Q` | Menu sesi dan power |
-| `Mod+Alt+L` | Kunci layar |
-| `Mod+Comma` | Pengaturan Noctalia |
-| `Mod+T` / `Mod+Return` | Terminal |
+| `Mod+Shift+D` | Media panel |
+| `Mod+N` | Notifications |
+| `Mod+V` | Clipboard history |
+| `Ctrl+Alt+T` | Wallpaper picker |
+| `Mod+Comma` | Noctalia settings |
+| `Mod+Shift+Q` | Session and power menu |
+| `Mod+Alt+L` | Lock the screen |
+| `Mod+T`, `Mod+Return` | Terminal (ghostty) |
 | `Mod+Alt+T` | Terminal deck |
-| `Mod+Tab` | Overview niri |
-| `Mod+Shift+S` | Screenshot area |
-| `Mod+Slash` | Daftar semua keybind |
+| `Mod+Tab` | niri overview |
+| `Mod+Shift+S` | Screenshot an area |
+| `Mod+Q` | Close the window |
 
-`Mod` adalah tombol Super. Daftar lengkap ada di `.config/niri/config.d/70-binds.kdl`.
+## Customising
 
----
+- **Colours from the wallpaper.** In `[theme]`, change `source = "custom"` to `source = "wallpaper"`. The palette in use is `Sumi`, because this wallpaper is almost black and white and Material You picks a generic blue from it.
+- **Change the palette.** Edit `.config/noctalia/palettes/Sumi.json`. Noctalia also writes it into GTK, Qt, kitty, btop and niri's focus ring through the templates listed in `[theme.templates]`.
+- **Bar and dashboard opacity.** Change `background_opacity` in `[bar.main]` (0.3 here). The dashboard is attached to the bar, so it uses the same value.
+- **Tray contents.** Edit `members` in the `net` and `av` `[[bar.main.capsule_group]]` entries. The first member is the icon shown when the group is folded.
+- **Animation speed.** `slowdown 1.5` in `config.d/60-animations.kdl` scales every niri animation. Lower it for snappier motion.
+- **Desktop widgets.** A clock, date and weather layout is already in `[desktop_widgets]`. Set `enabled = true` to show it.
 
-## Kustomisasi
+## Troubleshooting
 
-- **Warna mengikuti wallpaper:** di `config.toml`, ganti `source = "custom"` menjadi `source = "wallpaper"` di bagian `[theme]`.
-- **Ubah palet:** edit `palettes/Sumi.json`.
-- **Opacity bar dan dashboard:** `background_opacity` di `[bar.main]`. Dashboard yang menempel ke bar ikut nilai ini.
-- **Isi tray:** `members` di grup `net` dan `av` (`[[bar.main.capsule_group]]`). Anggota pertama adalah ikon yang tampil saat terlipat.
-- **Widget desktop:** contoh jam, tanggal, dan cuaca sudah ada di `[desktop_widgets]`. Set `enabled = true` untuk menampilkannya.
+**A change in `config.toml` has no effect.** Anything you change in Noctalia's Settings window is saved to `~/.local/state/noctalia/settings.toml`, and that file always overrides `config.toml`. Remove the key from there, or make the change in Settings.
 
-> Perubahan dari jendela Settings Noctalia disimpan di `~/.local/state/noctalia/settings.toml` dan **selalu menang** atas `config.toml`. Kalau editan di `config.toml` tidak terlihat, cek file itu.
+**Hovering the top edge does nothing.** Check that `[plugins] enabled` contains `"evee/frame"` and that `noctalia config validate` reports no errors. The strip is only 3 px tall when a bar is on top, so push the pointer all the way to the edge.
 
----
+**The dashboard closes while the pointer is on it, or stays open after you leave it.** The leave strips are placed from `dashboard_width` and `dashboard_height`. Set them to the size the dashboard has on your screen, in logical pixels, or increase `leave_margin`.
 
-## Kredit
+**Screenshots disappear.** `[shell.screenshot]` pipes each capture to `swash` and doesn't save a file. Without `swash`, set `pipe_to_command = false` and `save_to_file = true`.
 
-- [Noctalia](https://github.com/noctalia-dev/noctalia): shell Wayland
-- [niri](https://github.com/YaLTeR/niri): compositor scrollable-tiling
-- Perilaku dashboard terinspirasi dari [Caelestia](https://github.com/caelestia-dots/shell)
+**kitty starts without colours.** Noctalia writes `~/.config/kitty/themes/noctalia.conf` when it applies the theme. Open Settings once, or switch the wallpaper, and the file appears.
+
+## Uninstall
+
+1. Delete the files `install.sh` copied. The paths are the ones in this repo.
+2. Copy the contents of `~/.dotfiles-backup/<timestamp>/` back into `$HOME`.
+3. If you had no Noctalia service before, run `systemctl --user disable noctalia.service`.
+
+## Credits
+
+- [Noctalia](https://github.com/noctalia-dev/noctalia), the Wayland shell.
+- [niri](https://github.com/YaLTeR/niri), the scrollable-tiling compositor.
+- [Caelestia](https://github.com/caelestia-dots/shell), the inspiration for the hover dashboard, the vertical OSD and the animation curves.
