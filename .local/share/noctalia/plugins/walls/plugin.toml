@@ -5,7 +5,7 @@ plugin_api  = 36
 author      = "evee"
 license     = "MIT"
 icon        = "photo"
-description = "Wallpaper picker: a thumbnail grid of the wallpaper folder. Click a picture to apply it; the current one is outlined. Thumbnails are cached in the plugin's data folder."
+description = "Wallpaper picker: one looping row of thumbnails from the wallpaper folder. Arrows or Left/Right browse, click or Enter applies; the current one is outlined. Thumbnails are cached in the plugin's data folder."
 tags        = ["wallpaper", "picker"]
 
 [[setting]]
@@ -14,15 +14,16 @@ type      = "int"
 label_key = "settings.columns.label"
 default   = 4
 min       = 2
-max       = 8
+max       = 6
 
 # Open with: noctalia msg panel-toggle evee/walls:picker
 [[panel]]
 id              = "picker"
 entry           = "picker.luau"
 width           = 1180
-height          = 620
+height          = 300
 placement       = "floating"
-position        = "center"
+position        = "bottom_center"
 open_near_click = false
 keyboard_focus  = "exclusive"
+capture_keys    = ["left", "right", "return"]

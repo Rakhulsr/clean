@@ -1,0 +1,19 @@
+#!/bin/sh
+# Make the round profile picture shown on the lock screen. Run it again after
+# changing your account picture. Source: the AccountsService icon Noctalia
+# uses, else ~/.face. Output: ~/.local/share/noctalia/lock/avatar-round.png
+set -eu
+out="$HOME/.local/share/noctalia/lock/avatar-round.png"
+src="/var/lib/AccountsService/icons/$USER"
+[ -r "$src" ] || src="$HOME/.face"
+if [ ! -r "$src" ]; then
+  echo "lock-avatar: no account picture found (set one in Noctalia settings or save ~/.face)" >&2
+  exit 1
+fi
+command -v magick >/dev/null || { echo "lock-avatar: needs ImageMagick (magick)" >&2; exit 1; }
+mkdir -p "$(dirname "$out")"
+magick "$src" -alpha set -resize '384x384^' -gravity center -extent 384x384 \
+  \( -size 384x384 xc:none -fill white -draw 'circle 192,192 192,4' \) -compose DstIn -composite \
+  \( -size 384x384 xc:none -fill none -stroke 'rgba(255,255,255,0.35)' -strokewidth 6 -draw 'circle 192,192 192,7' \) \
+  -compose Over -composite "$out"
+echo "$out"

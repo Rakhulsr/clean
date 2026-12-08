@@ -41,6 +41,14 @@ Tested on CachyOS (Arch) with Noctalia **5.6.0**, niri **26.04** and kitty **0.5
 
 ![Keyboard shortcut sheet with section cards and keycaps](docs/screenshots/keys.webp)
 
+**Wallpaper picker** (`Ctrl+Alt+T`). One looping row of thumbnails along the bottom edge.
+
+![Wallpaper picker: one row of thumbnails with arrows on both sides](docs/screenshots/walls.webp)
+
+**Lock screen.** One card, three columns. This is the widget editor's preview; when locked, the desktop behind the card is blurred.
+
+![Lock screen card with weather, media, clock, profile picture, password field, graphs and calendar](docs/screenshots/lockscreen.webp)
+
 ## What's in the repo
 
 The tree mirrors `$HOME`, so every file goes to the same path under your home directory.
@@ -60,6 +68,7 @@ The tree mirrors `$HOME`, so every file goes to the same path under your home di
 | `.config/gtk-3.0/translucent.css`, `.config/gtk-4.0/translucent.css` | Translucent windows for every GTK app |
 | `.config/darklyrc` | Translucent menus, toolbars and Dolphin views for every Qt app (Darkly style) |
 | `firefox/` | Translucent Firefox toolbars and tabs; copied by hand, see below |
+| `.local/bin/lock-avatar` | Cuts your account picture into the round lock screen avatar |
 | `.local/bin/cli-deck` | Opens the terminal deck shown at the top |
 | `install.sh` | Copies everything into `$HOME` and backs up what it replaces |
 
@@ -159,21 +168,27 @@ The sheet re-reads the bind file each time it opens, so new binds show up withou
 
 ### The lock screen
 
-`Mod+Alt+L` locks. The layout is in `[lockscreen_widgets]` in `config.toml`:
+`Mod+Alt+L` locks. Like Caelestia's lock screen, everything sits on one translucent card in three columns:
 
-- A large clock and the date at the top.
-- A three-day weather forecast under the date.
-- A translucent login panel at the bottom, with media and session buttons.
+| Left | Centre | Right |
+|---|---|---|
+| Weather with a three-day forecast | Clock and date | CPU usage and temperature graph |
+| Media player | Profile picture and user name | RAM and GPU usage graph |
+| | Password field | Calendar |
 
-The desktop behind it is blurred and tinted (`[lockscreen]`).
+The layout is in `[lockscreen_widgets]` in `config.toml`. The card is an empty `label` widget with a background, and the other widgets sit on top of it. Coordinates are widget centres for a 1920x1080 output named `eDP-1`; on another screen change `output`, `cx` and `cy`.
 
-To move things around without locking, run `noctalia msg lockscreen-widgets-edit`. The editor saves its result to `settings.toml`, which then overrides `config.toml` (see [Troubleshooting](#troubleshooting)). The coordinates assume a 1920x1080 output named `eDP-1`; change `output`, `cx` and `cy` for other screens.
+The profile picture is your account picture (the one Noctalia shows in the dashboard), cut into a circle by `lock-avatar`. `install.sh` runs it once; run it again after you change your picture. Noctalia caches images by path for the whole session, so a changed picture shows up after the next login.
+
+To move things around without locking, run `noctalia msg lockscreen-widgets-edit`. The editor saves its result to `settings.toml`, which then overrides `config.toml` (see [Troubleshooting](#troubleshooting)).
 
 ### The wallpaper picker
 
-`Ctrl+Alt+T` opens a grid of every image in the wallpaper folder (`~/Pictures/Wallpapers`). Click one to apply it; the current wallpaper is outlined. Type to filter by file name. The shuffle button picks a random one, and the folder button opens the folder in your file manager.
+`Ctrl+Alt+T` opens one row of thumbnails from the wallpaper folder (`~/Pictures/Wallpapers`) along the bottom of the screen. The arrows on both sides, or the Left and Right keys, move through it; past either end it loops around. Click a thumbnail or press Enter to apply it. The applied wallpaper has a solid outline and a check mark.
 
-Thumbnails are made once by `thumbs.sh` with ImageMagick (or ffmpeg) and cached in the plugin's data folder; without either tool the full images are shown, which is slower. Set `columns` in `[plugin_settings."evee/walls"]` to change how many fit in a row.
+Type in the search field to filter by file name. The shuffle button picks a random wallpaper, and the folder button opens the folder in your file manager.
+
+Thumbnails are made once by `thumbs.sh` with ImageMagick (or ffmpeg) and cached in the plugin's data folder. Without either tool the full images are loaded, which is slower. Set `columns` in `[plugin_settings."evee/walls"]` to change how many thumbnails show at once (4 by default).
 
 ### Translucent apps
 
