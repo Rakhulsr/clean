@@ -14,7 +14,8 @@ local delay = noctalia.getConfig("trigger_delay_ms")
 local bar = 0
 for _, name in ipairs(noctalia.getSetting("bar.order") or {}) do
   if noctalia.getSetting("bar." .. name .. ".position") == "top" then
-    bar = math.floor((noctalia.getSetting("bar." .. name .. ".thickness") or 0) * ui_scale)
+    -- Bar thickness is already compositor px; ui_scale does not apply to it.
+    bar = math.floor(noctalia.getSetting("bar." .. name .. ".thickness") or 0)
   end
 end
 if bar > 0 then t = 3 end
@@ -26,13 +27,15 @@ local waited = -1 -- < 0: pointer not on the strip
 -- Size the three leave-catchers around the dashboard (top centre, floating,
 -- offset 0) and show them. Layer sizes are compositor px, not ui_scale px.
 function armCatchers()
-  local ow, oh = 1920, 1080
+  -- The focused output, else the first one.
+  local out = nil
   for _, o in ipairs(noctalia.outputs()) do
-    if o.focused or ow == 1920 then
-      local s = o.scale or 1
-      ow, oh = math.floor(o.width / s), math.floor(o.height / s)
-    end
+    if o.focused or not out then out = o end
+    if o.focused then break end
   end
+  local s = (out and out.scale) or 1
+  local ow = out and math.floor(out.width / s) or 1920
+  local oh = out and math.floor(out.height / s) or 1080
   local pw = noctalia.getConfig("dashboard_width")
   local ph = noctalia.getConfig("dashboard_height") + bar
   local m = noctalia.getConfig("leave_margin")

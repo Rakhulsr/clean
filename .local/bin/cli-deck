@@ -8,11 +8,12 @@ out=$(niri msg -j focused-output | jq -r .name)
 idx=$(niri msg -j workspaces | jq --arg o "$out" '[.[] | select(.output == $o)] | max_by(.idx).idx')
 niri msg action focus-workspace "$idx"
 
-wait_for() { # app-id: wait up to 3 s for the window to map and take focus
-  for _ in $(seq 30); do
+wait_for() { # app-id: wait up to 10 s for the window to map and take focus
+  for _ in $(seq 100); do
     niri msg -j focused-window | jq -e --arg a "$1" '.app_id == $a' >/dev/null && return 0
     sleep 0.1
   done
+  echo "cli-deck: $1 did not open; deck left as is" >&2
   return 1
 }
 

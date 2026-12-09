@@ -5,7 +5,7 @@ plugin_api  = 36
 author      = "evee"
 license     = "MIT"
 icon        = "photo"
-description = "Wallpaper picker: one looping row of thumbnails from the wallpaper folder. Arrows or Left/Right browse, click or Enter applies; the current one is outlined. Thumbnails are cached in the plugin's data folder."
+description = "Wallpaper picker: one row of thumbnails from the wallpaper folder. Left/Right browse and wrap at the ends, click or Enter applies; the current one is outlined. Thumbnails are cached in the plugin's data folder."
 tags        = ["wallpaper", "picker"]
 
 [[setting]]
