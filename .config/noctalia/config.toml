@@ -164,130 +164,113 @@ transition          = [ "fade", "disc" ]
 transition_duration = 900
 
 # ── Lock screen layout ───────────────────────────────────────────────────────
-# After Caelestia's lock screen: a faint frame, cards on both sides and an
-# open centre.
-#   left   weather, system info, media player
+# One centred frame holding three columns:
+#   left   Weather card, noctaliafetch card (OS logo, palette dots), Now playing
 #   centre clock, date, round profile picture, user name, password pill
-#   right  CPU, temperature, RAM and GPU gauges, calendar
-# The frame and the left cards behind weather and system info are empty label
-# widgets with a background; the content sits on top, smaller than its card.
-# Coordinates are widget centres in output pixels for a 1920x1080 output named
-# eDP-1. The profile picture comes from `lock-avatar` (re-run it after
-# changing your account picture). Preview without locking:
+#   right  CPU, temperature, RAM and GPU ring gauges, calendar
+# Cards, the fetch card, gauges and the avatar come from the evee/lock plugin;
+# a card's width/height must equal its box. Built-in widgets sit on top of
+# their card. Coordinates are widget centres in output pixels for a 1920x1080
+# output named eDP-1. Preview without locking:
 #   noctalia msg lockscreen-widgets-edit
 [lockscreen_widgets]
 enabled        = true
 schema_version = 2
 widget_order   = [
   "lock_frame",
-  "lock_weather_card", "lock_weather", "lock_fetch_card", "lock_fetch", "lock_media",
+  "lock_weather_card", "lock_weather", "lock_fetch", "lock_media_card", "lock_media",
   "lock_time", "lock_date", "lock_avatar", "lock_user", "lockscreen-login-box@eDP-1",
-  "lock_cpu", "lock_temp", "lock_ram", "lock_gpu", "lock_calendar",
+  "lock_cpu", "lock_temp", "lock_ram", "lock_gpu", "lock_calendar_card", "lock_calendar",
 ]
 
     [lockscreen_widgets.widget.lock_frame]
-    type       = "label"
+    type       = "evee/lock:card"
     output     = "eDP-1"
     cx         = 960.0
-    cy         = 540.0
-    box_width  = 1840.0
-    box_height = 1000.0
+    cy         = 545.0
+    box_width  = 1272.0
+    box_height = 700.0
 
         [lockscreen_widgets.widget.lock_frame.settings]
-        title              = " "
-        shadow             = false
-        background         = true
-        background_color   = "surface"
-        background_opacity = 0.25
+        width  = 1272
+        height = 700
+        frame  = true
 
     # ── Left column ──
     [lockscreen_widgets.widget.lock_weather_card]
-    type       = "label"
+    type       = "evee/lock:card"
     output     = "eDP-1"
-    cx         = 334.0
-    cy         = 182.0
-    box_width  = 540.0
-    box_height = 236.0
+    cx         = 523.0
+    cy         = 293.0
+    box_width  = 364.0
+    box_height = 162.0
 
         [lockscreen_widgets.widget.lock_weather_card.settings]
-        title              = " "
-        shadow             = false
-        background         = true
-        background_color   = "surface_container_high"
-        background_opacity = 0.75
+        width  = 364
+        height = 162
+        title  = "Weather"
 
     [lockscreen_widgets.widget.lock_weather]
     type       = "weather"
     output     = "eDP-1"
-    cx         = 334.0
-    cy         = 182.0
-    box_width  = 440.0
-    box_height = 120.0
+    cx         = 540.0
+    cy         = 306.0
+    box_width  = 280.0
+    box_height = 96.0
 
         [lockscreen_widgets.widget.lock_weather.settings]
-        color              = "on_surface"
-        shadow             = false
-        show_forecast      = false
-        background         = false
-
-    [lockscreen_widgets.widget.lock_fetch_card]
-    type       = "label"
-    output     = "eDP-1"
-    cx         = 334.0
-    cy         = 508.0
-    box_width  = 540.0
-    box_height = 384.0
-
-        [lockscreen_widgets.widget.lock_fetch_card.settings]
-        title              = " "
-        shadow             = false
-        background         = true
-        background_color   = "surface_container_high"
-        background_opacity = 0.75
+        color         = "on_surface"
+        shadow        = false
+        show_forecast = false
+        background    = false
 
     [lockscreen_widgets.widget.lock_fetch]
-    type       = "label"
+    type       = "evee/lock:fetch"
     output     = "eDP-1"
-    cx         = 334.0
-    cy         = 508.0
-    box_width  = 400.0
-    box_height = 230.0
+    cx         = 523.0
+    cy         = 529.0
+    box_width  = 364.0
+    box_height = 279.0
 
         [lockscreen_widgets.widget.lock_fetch.settings]
-        title              = "@USER@"
-        description        = "WM     niri\nSHELL  fish\nTERM   kitty\nTHEME  Noctalia"
-        color              = "on_surface"
-        shadow             = false
-        background         = false
+        lines = [ "WM:niri", "USER:@USER@", "SHELL:fish", "TERM:kitty", "THEME:Noctalia" ]
+
+    [lockscreen_widgets.widget.lock_media_card]
+    type       = "evee/lock:card"
+    output     = "eDP-1"
+    cx         = 523.0
+    cy         = 781.0
+    box_width  = 364.0
+    box_height = 191.0
+
+        [lockscreen_widgets.widget.lock_media_card.settings]
+        width  = 364
+        height = 191
+        title  = "Now playing"
 
     [lockscreen_widgets.widget.lock_media]
     type       = "media_player"
     output     = "eDP-1"
-    cx         = 334.0
-    cy         = 866.0
-    box_width  = 540.0
-    box_height = 300.0
+    cx         = 523.0
+    cy         = 798.0
+    box_width  = 332.0
+    box_height = 128.0
 
         [lockscreen_widgets.widget.lock_media.settings]
-        background_padding = 20.0
-        layout               = "horizontal"
-        color                = "on_surface"
-        shadow               = false
-        hide_when_no_media   = false
-        album_art_background = true
-        album_art_blur       = 24
-        background           = true
-        background_color     = "surface_container_high"
-        background_opacity   = 0.75
+        layout             = "horizontal"
+        color              = "on_surface"
+        shadow             = false
+        hide_when_no_media = false
+        background         = false
 
     # ── Centre: no card, the blurred desktop shows through ──
     [lockscreen_widgets.widget.lock_time]
     type       = "clock"
     output     = "eDP-1"
     cx         = 960.0
-    cy         = 250.0
-    box_width  = 600.0
-    box_height = 190.0
+    cy         = 354.0
+    box_width  = 400.0
+    box_height = 112.0
 
         [lockscreen_widgets.widget.lock_time.settings]
         format      = "{:%H:%M}"
@@ -300,9 +283,9 @@ widget_order   = [
     type       = "clock"
     output     = "eDP-1"
     cx         = 960.0
-    cy         = 380.0
-    box_width  = 640.0
-    box_height = 50.0
+    cy         = 434.0
+    box_width  = 400.0
+    box_height = 32.0
 
         [lockscreen_widgets.widget.lock_date.settings]
         format      = "{:%A, %d %B %Y}"
@@ -312,24 +295,23 @@ widget_order   = [
         shadow      = true
 
     [lockscreen_widgets.widget.lock_avatar]
-    type       = "sticker"
+    type       = "evee/lock:avatar"
     output     = "eDP-1"
     cx         = 960.0
-    cy         = 590.0
-    box_width  = 250.0
-    box_height = 250.0
+    cy         = 567.0
+    box_width  = 184.0
+    box_height = 184.0
 
         [lockscreen_widgets.widget.lock_avatar.settings]
-        background = false
-        image_path = "@HOME@/.local/share/noctalia/lock/avatar-round.png"
+        path = "/var/lib/AccountsService/icons/@USER@"
 
     [lockscreen_widgets.widget.lock_user]
     type       = "label"
     output     = "eDP-1"
     cx         = 960.0
-    cy         = 748.0
-    box_width  = 360.0
-    box_height = 40.0
+    cy         = 680.0
+    box_width  = 160.0
+    box_height = 28.0
 
         [lockscreen_widgets.widget.lock_user.settings]
         title      = "@USER@"
@@ -341,116 +323,93 @@ widget_order   = [
     type       = "login_box"
     output     = "eDP-1"
     cx         = 960.0
-    cy         = 830.0
-    box_width  = 440.0
-    box_height = 64.0
+    cy         = 752.0
+    box_width  = 420.0
+    box_height = 80.0
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
         layout               = "compact"
         background_color     = "surface_container_high"
-        background_opacity   = 0.75
+        background_opacity   = 0.3
         background_radius    = 32.0
-        input_radius         = 24.0
+        input_radius         = 20.0
         input_opacity        = 0.0
-        center_password_text = true
+        center_password_text = false
         show_password_reveal = false
         show_login_button    = true
-        show_unlock_hint     = true
+        show_unlock_hint     = false
         show_caps_lock       = true
         show_keyboard_layout = false
 
     # ── Right column: 2x2 gauge tiles, then the calendar ──
     [lockscreen_widgets.widget.lock_cpu]
-    type       = "sysmon"
+    type       = "evee/lock:gauge"
     output     = "eDP-1"
-    cx         = 1447.0
-    cy         = 183.0
-    box_width  = 262.0
-    box_height = 238.0
+    cx         = 1301.0
+    cy         = 300.0
+    box_width  = 174.0
+    box_height = 175.0
 
         [lockscreen_widgets.widget.lock_cpu.settings]
-        background_padding = 32.0
-        display            = "gauge"
-        gauge_layout       = "vertical"
-        stat               = "cpu_usage"
-        color              = "primary"
-        shadow             = false
-        background         = true
-        background_color   = "surface_container_high"
-        background_opacity = 0.75
+        stat = "cpu"
 
     [lockscreen_widgets.widget.lock_temp]
-    type       = "sysmon"
+    type       = "evee/lock:gauge"
     output     = "eDP-1"
-    cx         = 1725.0
-    cy         = 183.0
-    box_width  = 262.0
-    box_height = 238.0
+    cx         = 1491.0
+    cy         = 300.0
+    box_width  = 174.0
+    box_height = 175.0
 
         [lockscreen_widgets.widget.lock_temp.settings]
-        background_padding = 32.0
-        display            = "gauge"
-        gauge_layout       = "vertical"
-        stat               = "cpu_temp"
-        color              = "primary"
-        shadow             = false
-        background         = true
-        background_color   = "surface_container_high"
-        background_opacity = 0.75
+        stat = "temp"
 
     [lockscreen_widgets.widget.lock_ram]
-    type       = "sysmon"
+    type       = "evee/lock:gauge"
     output     = "eDP-1"
-    cx         = 1447.0
-    cy         = 437.0
-    box_width  = 262.0
-    box_height = 238.0
+    cx         = 1301.0
+    cy         = 491.0
+    box_width  = 174.0
+    box_height = 175.0
 
         [lockscreen_widgets.widget.lock_ram.settings]
-        background_padding = 32.0
-        display            = "gauge"
-        gauge_layout       = "vertical"
-        stat               = "ram_pct"
-        color              = "primary"
-        shadow             = false
-        background         = true
-        background_color   = "surface_container_high"
-        background_opacity = 0.75
+        stat = "ram"
 
     [lockscreen_widgets.widget.lock_gpu]
-    type       = "sysmon"
+    type       = "evee/lock:gauge"
     output     = "eDP-1"
-    cx         = 1725.0
-    cy         = 437.0
-    box_width  = 262.0
-    box_height = 238.0
+    cx         = 1491.0
+    cy         = 491.0
+    box_width  = 174.0
+    box_height = 175.0
 
         [lockscreen_widgets.widget.lock_gpu.settings]
-        background_padding = 32.0
-        display            = "gauge"
-        gauge_layout       = "vertical"
-        stat               = "gpu_usage"
-        color              = "secondary"
-        shadow             = false
-        background         = true
-        background_color   = "surface_container_high"
-        background_opacity = 0.75
+        stat = "gpu"
+
+    [lockscreen_widgets.widget.lock_calendar_card]
+    type       = "evee/lock:card"
+    output     = "eDP-1"
+    cx         = 1396.0
+    cy         = 736.0
+    box_width  = 365.0
+    box_height = 282.0
+
+        [lockscreen_widgets.widget.lock_calendar_card.settings]
+        width  = 365
+        height = 282
 
     [lockscreen_widgets.widget.lock_calendar]
     type       = "calendar"
     output     = "eDP-1"
-    cx         = 1586.0
-    cy         = 794.0
-    box_width  = 540.0
-    box_height = 444.0
+    cx         = 1396.0
+    cy         = 736.0
+    box_width  = 333.0
+    box_height = 250.0
 
         [lockscreen_widgets.widget.lock_calendar.settings]
-        background_padding = 20.0
-        show_events        = true
-        show_week_numbers  = false
-        background         = true
-        background_color   = "surface_container_high"
-        background_opacity = 0.75
+        show_events       = false
+        show_week_numbers = false
+        background        = false
 
 [weather]
 enabled = true
@@ -740,7 +699,7 @@ widget_order = [ "sumi_time", "sumi_date", "sumi_weather" ]
 # top screen edge and the dashboard drops from the notch; it closes again once
 # the pointer leaves it. The frame drawing itself is off in this rice.
 [plugins]
-enabled = [ "evee/frame", "evee/keys", "evee/walls" ]
+enabled = [ "evee/frame", "evee/keys", "evee/lock", "evee/walls" ]
 
 [plugin_settings."evee/frame"]
 show_frame       = false

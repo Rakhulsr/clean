@@ -45,9 +45,9 @@ Tested on CachyOS (Arch) with Noctalia **5.6.0**, niri **26.04** and kitty **0.5
 
 ![Wallpaper picker: one row of thumbnails along the bottom edge](docs/screenshots/walls.webp)
 
-**Lock screen.** Cards on both sides, an open centre. This is the widget editor's preview; when locked, the desktop behind it is blurred.
+**Lock screen.** One centred frame: cards on both sides, an open centre. This is the widget editor's preview; when locked, the desktop behind it is blurred.
 
-![Lock screen with weather, system info and media on the left, clock, profile picture and password field in the centre, four gauges and a calendar on the right](docs/screenshots/lockscreen.webp)
+![Lock screen: one centred frame with weather, a noctaliafetch card with the CachyOS logo and media on the left, clock, profile picture and password field in the centre, four ring gauges and a calendar on the right](docs/screenshots/lockscreen.webp)
 
 ## What's in the repo
 
@@ -59,6 +59,7 @@ The tree mirrors `$HOME`, so every file goes to the same path under your home di
 | `.config/noctalia/palettes/Sumi.json` | The colour palette, dark and light |
 | `.local/share/noctalia/plugins/frame/` | `evee/frame` plugin: opens the dashboard on hover at the top edge and closes it when the pointer leaves; it can also draw an optional screen frame |
 | `.local/share/noctalia/plugins/keys/` | `evee/keys` plugin: the shortcut sheet panel |
+| `.local/share/noctalia/plugins/lock/` | `evee/lock` plugin: the lock screen cards, fetch card, ring gauges and round profile picture |
 | `.local/share/noctalia/plugins/walls/` | `evee/walls` plugin: the wallpaper picker panel |
 | `.config/niri/config.kdl`, `config.d/*.kdl` | niri config, split by topic: input, layout, window rules, environment, startup, animations, keybinds, layer rules |
 | `.config/systemd/user/noctalia.service` | Starts Noctalia together with niri |
@@ -67,7 +68,6 @@ The tree mirrors `$HOME`, so every file goes to the same path under your home di
 | `.config/btop/btop.conf` | btop with a transparent background |
 | `.config/gtk-3.0/translucent.css`, `.config/gtk-4.0/translucent.css` | Translucent windows for every GTK app |
 | `.config/darklyrc` | Translucent menus, toolbars and Dolphin views for every Qt app (Darkly style) |
-| `.local/bin/lock-avatar` | Cuts your account picture into the round lock screen avatar |
 | `.local/bin/cli-deck` | Opens the terminal deck shown at the top |
 | `install.sh` | Copies everything into `$HOME` and backs up what it replaces |
 
@@ -167,19 +167,19 @@ The sheet re-reads the bind file each time it opens, so new binds show up withou
 
 ### The lock screen
 
-`Mod+Alt+L` locks. The layout follows Caelestia's lock screen: a faint frame, cards on both sides and nothing behind the centre column.
+`Mod+Alt+L` locks. One faint frame in the middle of the screen holds three columns: cards on both sides and nothing behind the centre column.
 
 | Left | Centre | Right |
 |---|---|---|
 | Weather | Clock and date | CPU usage and temperature gauges |
-| System info (WM, shell, terminal, theme) | Profile picture and user name | RAM and GPU usage gauges |
-| Media player | Password field | Calendar |
+| `noctaliafetch.sh` card: the OS logo in the theme colour, WM, user, shell, terminal, theme and palette dots | Profile picture and user name | RAM and GPU usage gauges |
+| Now playing | Password field | Calendar |
 
 Unlocking plays a short `fade` or `disc` transition (`[lockscreen] transition`; the same list is used when locking).
 
-The layout is in `[lockscreen_widgets]` in `config.toml`. Widget text grows with its box, so the frame and the cards behind the weather and system info are empty `label` widgets with a background, and the smaller content sits on top. Coordinates are widget centres for a 1920x1080 output named `eDP-1`; on another screen change `output`, `cx` and `cy`.
+The layout is in `[lockscreen_widgets]` in `config.toml`. The frame, the cards, the fetch card, the gauges and the profile picture are `evee/lock` plugin widgets; the weather, media player, clock and calendar are built-in widgets placed on top of their card. A card's `width` and `height` settings must equal its `box_width` and `box_height`. Coordinates are widget centres for a 1920x1080 output named `eDP-1`; on another screen change `output`, `cx` and `cy`. The fetch card's logo is `/usr/share/icons/cachyos.svg`, recoloured with the palette's primary colour; set `logo` in its settings for another image, and `lines` for the info rows.
 
-The profile picture is your account picture (the one Noctalia shows in the dashboard), cut into a circle by `lock-avatar`. `install.sh` runs it once; run it again after you change your picture. Noctalia caches images by path for the whole session, so a changed picture shows up after the next login.
+The profile picture is your account picture (the one Noctalia shows in the dashboard, `/var/lib/AccountsService/icons/<user>`), drawn round with a ring in the primary colour. Noctalia caches images by path for the whole session, so a changed picture shows up after the next login.
 
 To move things around without locking, run `noctalia msg lockscreen-widgets-edit`. The editor saves its result to `settings.toml`, which then overrides `config.toml` (see [Troubleshooting](#troubleshooting)).
 

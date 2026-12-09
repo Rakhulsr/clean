@@ -19,10 +19,7 @@ done
 
 # Absolute paths the shell needs (Noctalia does not expand ~ in this key).
 sed -i -e "s|@HOME@|$HOME|g" -e "s|@USER@|$USER|g" "$HOME/.config/noctalia/config.toml"
-chmod +x "$HOME/.local/bin/cli-deck" "$HOME/.local/bin/lock-avatar"
-
-# Round profile picture for the lock screen, from your account picture.
-"$HOME/.local/bin/lock-avatar" >/dev/null || echo "Lock screen: no profile picture yet; run lock-avatar after setting one."
+chmod +x "$HOME/.local/bin/cli-deck"
 
 # Load the translucency layer last, after Noctalia's generated noctalia.css.
 for v in 3.0 4.0; do

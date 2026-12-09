@@ -1,0 +1,84 @@
+id          = "evee/lock"
+name        = "Lock cards"
+version     = "1.0.0"
+plugin_api  = 55
+author      = "evee"
+license     = "MIT"
+icon        = "lock"
+description = "Lock screen pieces: translucent cards with a monospace heading, a fetch card with the OS logo in the theme colour, ring gauges for CPU, temperature, RAM and GPU, and a round profile picture with a coloured ring."
+tags        = ["lockscreen", "desktop", "sysmon"]
+
+# A rounded translucent panel. Built-in widgets (weather, media, calendar) sit
+# on top of it. Set box_width/box_height to the same width/height.
+[[desktop_widget]]
+id    = "card"
+entry = "card.luau"
+
+  [[desktop_widget.setting]]
+  key       = "width"
+  type      = "int"
+  label_key = "settings.width.label"
+  default   = 360
+  min       = 40
+  max       = 3840
+
+  [[desktop_widget.setting]]
+  key       = "height"
+  type      = "int"
+  label_key = "settings.height.label"
+  default   = 200
+  min       = 40
+  max       = 2160
+
+  [[desktop_widget.setting]]
+  key       = "title"
+  type      = "string"
+  label_key = "settings.title.label"
+  default   = ""
+
+  # The big outer frame: fainter fill, larger corners.
+  [[desktop_widget.setting]]
+  key       = "frame"
+  type      = "bool"
+  label_key = "settings.frame.label"
+  default   = false
+
+# 364x279. The logo is recoloured with the palette's primary colour.
+[[desktop_widget]]
+id    = "fetch"
+entry = "fetch.luau"
+
+  [[desktop_widget.setting]]
+  key       = "logo"
+  type      = "string"
+  label_key = "settings.logo.label"
+  default   = "/usr/share/icons/cachyos.svg"
+
+  # "KEY:value" pairs, shown in this order.
+  [[desktop_widget.setting]]
+  key       = "lines"
+  type      = "string_list"
+  label_key = "settings.lines.label"
+  default   = [ "WM:niri", "SHELL:fish", "TERM:kitty", "THEME:Noctalia" ]
+
+# 174x175. stat: cpu, temp, ram or gpu.
+[[desktop_widget]]
+id    = "gauge"
+entry = "gauge.luau"
+
+  [[desktop_widget.setting]]
+  key       = "stat"
+  type      = "string"
+  label_key = "settings.stat.label"
+  default   = "cpu"
+
+# 184x184.
+[[desktop_widget]]
+id    = "avatar"
+entry = "avatar.luau"
+
+  [[desktop_widget.setting]]
+  key       = "path"
+  type      = "string"
+  label_key = "settings.path.label"
+  default   = "~/.face"

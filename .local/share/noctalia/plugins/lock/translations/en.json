@@ -1,0 +1,10 @@
+{
+  "settings.width.label": "Width",
+  "settings.height.label": "Height",
+  "settings.title.label": "Heading",
+  "settings.frame.label": "Outer frame style",
+  "settings.logo.label": "Logo image",
+  "settings.lines.label": "Info lines (KEY:value)",
+  "settings.stat.label": "Stat (cpu, temp, ram, gpu)",
+  "settings.path.label": "Picture"
+}
