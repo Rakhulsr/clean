@@ -5,7 +5,8 @@
 
 function onCatchHover(state, _key)
   if state ~= "true" then return end
-  noctalia.runAsync({ "noctalia", "msg", "panel-close" })
+  -- Named, so a panel the user opened since then stays open.
+  noctalia.runAsync({ "noctalia", "msg", "panel-close", "control-center" })
   for _, id in ipairs({ "catch_left", "catch_right", "catch_bottom" }) do
     noctalia.layer.hide(id)
   end

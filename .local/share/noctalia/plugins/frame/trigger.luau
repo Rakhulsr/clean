@@ -65,8 +65,8 @@ function onFrameTick(deltaMs)
   if waited >= delay then
     waited = -1
     layer.setNeedsFrameTick(false)
-    noctalia.runAsync({ "noctalia", "msg", "panel-open", "control-center" }, function(_)
-      armCatchers()
+    noctalia.runAsync({ "noctalia", "msg", "panel-open", "control-center" }, function(result)
+      if result.exitCode == 0 then armCatchers() end
     end)
   end
 end
