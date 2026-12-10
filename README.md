@@ -33,7 +33,7 @@ Tested on CachyOS (Arch) with Noctalia **5.6.0**, niri **26.04** and kitty **0.5
 
 ![niri overview zoomed out over the wallpaper](docs/screenshots/overview.webp)
 
-**Bar.** On the left: workspaces and the system monitor group. In the middle: the clock and audio visualiser. On the right: the network tray, the sound and display tray, battery and power.
+**Bar.** On the left: workspaces and the system monitor group. In the middle: the clock and audio visualiser. On the right: background apps (a drawer, hidden while empty), the network tray, the sound and display tray, battery and power.
 
 ![The notch bar, full width](docs/screenshots/bar.webp)
 

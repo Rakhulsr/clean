@@ -1,12 +1,3 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// 50 — Processes spawned at login
-// ─────────────────────────────────────────────────────────────────────────────
-// Each line runs once when Niri starts. For daemons that support it,
-// xdg-desktop-autostart (systemd) is an alternative.
-//
-// Tip: use spawn-sh-at-startup for shell pipelines or variable expansion.
-// ─────────────────────────────────────────────────────────────────────────────
-
 // Clipboard history and the polkit agent come from Noctalia itself
 // ([shell] clipboard_enabled, polkit_agent), so no cliphist or polkit-kde here.
 
@@ -15,6 +6,5 @@ spawn-sh-at-startup "command -v niri-focused-booster >/dev/null 2>&1 && [ -r /sy
 // The Noctalia shell is started by the user systemd service (noctalia.service,
 // wanted by niri.service), not from here, so there is only ever one shell.
 
-// Export XDG_MENU_PREFIX into the systemd user session and rebuild the
-// sycoca database so KDE/Qt apps see the correct .desktop entries.
+// Hand XDG_MENU_PREFIX to the systemd user session and rebuild KDE's app index.
 spawn-at-startup "bash" "-c" "systemctl --user import-environment XDG_MENU_PREFIX && kbuildsycoca6"

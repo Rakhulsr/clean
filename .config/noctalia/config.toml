@@ -4,8 +4,7 @@
 #
 #  Layers: this file is the design. Settings GUI changes land in
 #  ~/.local/state/noctalia/settings.toml and override what is here; delete a key
-#  there to fall back to this file. Backup of the previous setup:
-#  ~/.config/rice-backup-2026-12-08/
+#  there to fall back to this file.
 # ─────────────────────────────────────────────────────────────────────────────
 
 [accessibility]
@@ -433,8 +432,9 @@ gpu_poll_seconds = 3
 
 # ── Bar: the notch ───────────────────────────────────────────────────────────
 # Docked to the top edge with concave corners that flare into the screen, inset
-# 18% from each side. Workspaces sit dead centre; the side groups stay folded
-# to one glyph and unfold while hovered.
+# 8% from each side. Workspaces and system stats on the left, media and clock in
+# the centre, trays on the right; the groups stay folded to one glyph and
+# unfold while hovered.
 [bar]
 order = [ "main" ]
 
@@ -469,7 +469,7 @@ capsule_thickness    = 0.72
 
 start  = [ "group:g2", "group:sys" ]
 center = [ "media", "control-center", "clock", "audio_visualizer" ]
-end    = [ "privacy", "net_tray", "group:net", "av_tray", "group:av", "battery", "notifications", "session" ]
+end    = [ "tray", "privacy", "net_tray", "group:net", "av_tray", "group:av", "battery", "notifications", "session" ]
 
     # Workspaces and the focused window share one pill.
     [[bar.main.capsule_group]]

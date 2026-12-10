@@ -1,28 +1,6 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// 60 — Animations
-// ─────────────────────────────────────────────────────────────────────────────
-// Docs: https://niri-wm.github.io/niri/Configuration:-Animations
-//
-// Movement animations use spring physics with three parameters:
-//
-//   damping-ratio  How quickly the spring settles.
-//                  < 1.0 = bouncy / oscillates
-//                  = 1.0 = critically damped (settles fastest, no overshoot)
-//                  > 1.0 = overdamped (slow, sluggish stop)
-//
-//   stiffness      How "snappy" the spring is. Higher = faster movement.
-//
-//   epsilon        Threshold to consider the animation "done" (0.0001 is fine).
-//
-// Caelestia's set: stiff, critically damped springs (no bounce), then
-// `slowdown 1.5` stretches every animation for a calm, gliding feel.
-//
-// You can also use duration-based easing instead of springs:
-//   duration-ms 250 curve "ease-out-expo"
-// ─────────────────────────────────────────────────────────────────────────────
+// Caelestia's set: stiff, critically damped springs (damping-ratio 1.0, no
+// bounce), then `slowdown 1.5` stretches every animation for a calm glide.
 animations {
-    // off
-
     workspace-switch {
         spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
     }
