@@ -1,26 +1,23 @@
-<h1 align=center>clean</h1>
-
-<p align=center>Noctalia v5 on niri: a notch bar, a dashboard that drops from the top edge, ink-black glass and one lavender accent.</p>
-
-<div align=center>
-
-![GitHub last commit](https://img.shields.io/github/last-commit/Rakhulsr/clean?style=for-the-badge&labelColor=121216&color=cfc2ff)
-![GitHub Repo stars](https://img.shields.io/github/stars/Rakhulsr/clean?style=for-the-badge&labelColor=121216&color=f2bcd9)
-![GitHub repo size](https://img.shields.io/github/repo-size/Rakhulsr/clean?style=for-the-badge&labelColor=121216&color=c8c6d4)
-![License](https://img.shields.io/github/license/Rakhulsr/clean?style=for-the-badge&labelColor=121216&color=ff9fb0)
-
-</div>
-
 ![Lock screen: one centred frame with weather, a noctaliafetch card with the CachyOS logo and media on the left, clock, profile picture and password field in the centre, four ring gauges and a calendar on the right](docs/screenshots/lockscreen.webp)
 
-## Components
+# clean · Sumi
 
-- Shell: [`Noctalia`](https://github.com/noctalia-dev/noctalia) v5, with four plugins of its own (hover dashboard, shortcut sheet, wallpaper picker, lock screen cards)
-- Compositor: [`niri`](https://github.com/YaLTeR/niri)
-- Terminal: [`kitty`](https://sw.kovidgoyal.net/kitty/) with [`fish`](https://fishshell.com), plus a deck of `fastfetch`, `cava` and `btop`
+Sumi is ink: black glass, one lavender accent, and nothing on the wallpaper until you reach for it. A small notch bar sits on top, the dashboard drops when the pointer touches the top edge, and terminals are see-through.
 
-> [!NOTE]
-> Tested on CachyOS (Arch) with Noctalia **5.6.0**, niri **26.04** and kitty **0.51** on a 1920x1080 laptop screen. The shell config uses Noctalia v5's TOML format and will not load in the older Quickshell-based Noctalia.
+![niri 26.04](https://img.shields.io/badge/niri-26.04-cfc2ff?style=flat-square&labelColor=1c1c22)
+![Noctalia 5.6.0](https://img.shields.io/badge/noctalia-5.6.0-cfc2ff?style=flat-square&labelColor=1c1c22)
+![kitty 0.51](https://img.shields.io/badge/kitty-0.51-c8c6d4?style=flat-square&labelColor=1c1c22)
+![CachyOS](https://img.shields.io/badge/tested%20on-CachyOS-c8c6d4?style=flat-square&labelColor=1c1c22)
+![MIT](https://img.shields.io/badge/license-MIT-f2bcd9?style=flat-square&labelColor=1c1c22)
+
+| | |
+|---|---|
+| **Shell** | [Noctalia](https://github.com/noctalia-dev/noctalia) v5, plus four plugins written for this rice: hover dashboard, shortcut sheet, wallpaper picker, lock screen cards |
+| **Compositor** | [niri](https://github.com/YaLTeR/niri), scrollable tiling, springs slowed down for a calm glide |
+| **Terminal** | kitty with fish; `Mod+Alt+T` opens a deck of fastfetch, cava and btop |
+| **Screen** | made on a 1920x1080 laptop; other sizes need [a few edits](#adjust-for-your-machine) |
+
+Noctalia v5 only: its TOML config does not load in the older Quickshell-based Noctalia.
 
 ## Contents
 
@@ -296,8 +293,3 @@ Pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for how to op
 - [niri](https://github.com/YaLTeR/niri), the scrollable-tiling compositor.
 - [Caelestia](https://github.com/caelestia-dots/shell), the inspiration for the hover dashboard, the vertical OSD and the animation curves.
 
-## Star history
-
-<a href="https://star-history.com/#Rakhulsr/clean&Date">
-  <img alt="Star history chart" src="https://api.star-history.com/svg?repos=Rakhulsr/clean&type=Date">
-</a>
