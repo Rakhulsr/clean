@@ -127,6 +127,7 @@ Fix these before your first login if your hardware differs:
 
 - **Monitor.** `config.kdl` sets `output "eDP-1"` to `1920x1080@144`. Run `niri msg outputs` to see your output names and modes, then change or delete that block.
 - **Keyboard and touchpad.** Edit `config.d/10-input-and-cursor.kdl`. The keyboard layout is `us`.
+- **Not on CachyOS.** The lock screen's fetch card shows `/usr/share/icons/cachyos.svg`. On plain Arch, set `logo = "/usr/share/pixmaps/archlinux-logo.svg"` under `[lockscreen_widgets.widget.lock_fetch.settings]` in `config.toml`; any SVG works.
 - **Screen size.** The plugin's `dashboard_width` and `dashboard_height` (740 x 590) match the dashboard at 1080p with `ui_scale = 1.05`. If the dashboard closes while the pointer is still on it, see [Troubleshooting](#troubleshooting).
 
 ## Using it
