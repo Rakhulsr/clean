@@ -1,53 +1,64 @@
-# clean
+<h1 align=center>clean</h1>
 
-Dotfiles for [Noctalia](https://github.com/noctalia-dev/noctalia) v5 on the [niri](https://github.com/YaLTeR/niri) compositor. A small notch bar on top, a dashboard that drops when the pointer touches the top edge, ink-black and lavender colours, and translucent terminals.
+<p align=center>Noctalia v5 on niri: a notch bar, a dashboard that drops from the top edge, ink-black glass and one lavender accent.</p>
 
-![Terminal deck: fastfetch, cava and btop on one workspace](docs/screenshots/deck.webp)
+<div align=center>
 
-Tested on CachyOS (Arch) with Noctalia **5.6.0**, niri **26.04** and kitty **0.51** on a 1920x1080 laptop screen. The shell config is written for Noctalia v5's TOML format.
+![GitHub last commit](https://img.shields.io/github/last-commit/Rakhulsr/clean?style=for-the-badge&labelColor=121216&color=cfc2ff)
+![GitHub Repo stars](https://img.shields.io/github/stars/Rakhulsr/clean?style=for-the-badge&labelColor=121216&color=f2bcd9)
+![GitHub repo size](https://img.shields.io/github/repo-size/Rakhulsr/clean?style=for-the-badge&labelColor=121216&color=c8c6d4)
+![License](https://img.shields.io/github/license/Rakhulsr/clean?style=for-the-badge&labelColor=121216&color=ff9fb0)
+
+</div>
+
+![Lock screen: one centred frame with weather, a noctaliafetch card with the CachyOS logo and media on the left, clock, profile picture and password field in the centre, four ring gauges and a calendar on the right](docs/screenshots/lockscreen.webp)
+
+## Components
+
+- Shell: [`Noctalia`](https://github.com/noctalia-dev/noctalia) v5, with four plugins of its own (hover dashboard, shortcut sheet, wallpaper picker, lock screen cards)
+- Compositor: [`niri`](https://github.com/YaLTeR/niri)
+- Terminal: [`kitty`](https://sw.kovidgoyal.net/kitty/) with [`fish`](https://fishshell.com), plus a deck of `fastfetch`, `cava` and `btop`
+
+> [!NOTE]
+> Tested on CachyOS (Arch) with Noctalia **5.6.0**, niri **26.04** and kitty **0.51** on a 1920x1080 laptop screen. The shell config uses Noctalia v5's TOML format and will not load in the older Quickshell-based Noctalia.
 
 ## Contents
 
-- [Screenshots](#screenshots)
+- [Gallery](#gallery)
 - [What's in the repo](#whats-in-the-repo)
 - [Requirements](#requirements)
 - [Install](#install)
+- [Updating](#updating)
 - [Adjust for your machine](#adjust-for-your-machine)
 - [Using it](#using-it)
 - [Customising](#customising)
 - [Troubleshooting](#troubleshooting)
 - [Uninstall](#uninstall)
+- [Contributing](#contributing)
 - [Credits](#credits)
 
-## Screenshots
+## Gallery
 
-**Desktop.** Nothing on the wallpaper; the bar only takes the middle 84% of the top edge.
-
-![Empty desktop with the notch bar](docs/screenshots/desktop.webp)
-
-**Dashboard.** Opens on hover and sits flush against the bar.
-
-![Control center hanging from the bar](docs/screenshots/dashboard.webp)
-
-**Overview** (`Mod+Tab` or a four-finger swipe). The wallpaper stays sharp behind the workspaces.
-
-![niri overview zoomed out over the wallpaper](docs/screenshots/overview.webp)
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/desktop.webp" alt="Empty desktop with the notch bar"><br><b>Desktop.</b> Nothing on the wallpaper; the bar takes the middle 84% of the top edge.</td>
+    <td width="50%"><img src="docs/screenshots/dashboard.webp" alt="Control center hanging from the bar"><br><b>Dashboard.</b> Opens on hover and sits flush against the bar.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/deck.webp" alt="Terminal deck: fastfetch, cava and btop on one workspace"><br><b>Terminal deck</b> (<code>Mod+Alt+T</code>). fastfetch over cava, btop beside them.</td>
+    <td><img src="docs/screenshots/overview.webp" alt="niri overview zoomed out over the wallpaper"><br><b>Overview</b> (<code>Mod+Tab</code>). The wallpaper stays sharp behind the workspaces.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/keys.webp" alt="Keyboard shortcut sheet with section cards and keycaps"><br><b>Shortcut sheet</b> (<code>Mod+/</code>). Every bind, searchable, read from the niri config each time it opens.</td>
+    <td><img src="docs/screenshots/walls.webp" alt="Wallpaper picker: one row of thumbnails along the bottom edge"><br><b>Wallpaper picker</b> (<code>Ctrl+Alt+T</code>). One looping row of thumbnails along the bottom edge.</td>
+  </tr>
+</table>
 
 **Bar.** On the left: workspaces and the system monitor group. In the middle: the clock and audio visualiser. On the right: background apps (a drawer, hidden while empty), the network tray, the sound and display tray, battery and power.
 
 ![The notch bar, full width](docs/screenshots/bar.webp)
 
-**Shortcut sheet** (`Mod+/`). A searchable list of every bind, read from the niri config each time it opens.
-
-![Keyboard shortcut sheet with section cards and keycaps](docs/screenshots/keys.webp)
-
-**Wallpaper picker** (`Ctrl+Alt+T`). One looping row of thumbnails along the bottom edge.
-
-![Wallpaper picker: one row of thumbnails along the bottom edge](docs/screenshots/walls.webp)
-
-**Lock screen.** One centred frame: cards on both sides, an open centre. This is the widget editor's preview; when locked, the desktop behind it is blurred.
-
-![Lock screen: one centred frame with weather, a noctaliafetch card with the CachyOS logo and media on the left, clock, profile picture and password field in the centre, four ring gauges and a calendar on the right](docs/screenshots/lockscreen.webp)
+The lock screen at the top is the widget editor's preview; when locked, the desktop behind it is blurred.
 
 ## What's in the repo
 
@@ -68,7 +79,7 @@ The tree mirrors `$HOME`, so every file goes to the same path under your home di
 | `.config/btop/btop.conf` | btop with a transparent background |
 | `.config/gtk-3.0/translucent.css`, `.config/gtk-4.0/translucent.css` | Translucent windows for every GTK app |
 | `.config/darklyrc` | Translucent menus, toolbars and Dolphin views for every Qt app (Darkly style) |
-| `.local/bin/cli-deck` | Opens the terminal deck shown at the top |
+| `.local/bin/cli-deck` | Opens the terminal deck (`Mod+Alt+T`) |
 | `install.sh` | Copies everything into `$HOME` and backs up what it replaces |
 
 ## Requirements
@@ -97,7 +108,7 @@ kitty starts `fish` (`shell fish` in `kitty.conf`). If you use another shell, ch
 ## Install
 
 > [!WARNING]
-> `install.sh` replaces your existing niri, Noctalia, kitty, fastfetch and btop configs. Every replaced file is moved to `~/.dotfiles-backup/<timestamp>/` first, so you can restore it. Read the script before running it: it is about 30 lines long.
+> `install.sh` replaces your existing niri, Noctalia, kitty, fastfetch and btop configs. Every replaced file is moved to `~/.dotfiles-backup/<timestamp>/` first, so you can restore it. Read the script before running it: it is about 40 lines long.
 
 ```sh
 git clone https://github.com/Rakhulsr/clean.git
@@ -109,7 +120,7 @@ The script does four things:
 
 1. Copies every file under `.config/` and `.local/` to the same path in `$HOME`.
 2. Moves each file it would overwrite into the backup folder first.
-3. Writes your home path into the wallpaper directory setting, because Noctalia does not expand `~` there.
+3. Writes your home path and user name into `config.toml` (wallpaper folder, profile picture, lock screen), because Noctalia does not expand `~` there.
 4. Runs `niri validate` and `noctalia config validate`, and prints the result.
 
 Then enable the shell and log in to niri again:
@@ -120,6 +131,16 @@ systemctl --user enable noctalia.service
 ```
 
 Put your wallpapers in `~/Pictures/Wallpapers` and pick one with `Ctrl+Alt+T`.
+
+## Updating
+
+```sh
+cd clean
+git pull
+./install.sh
+```
+
+`install.sh` moves your current files to a new `~/.dotfiles-backup/<timestamp>/` folder before it copies the new ones, so local edits are not lost. Copy back what you want to keep from there. Changes made in Noctalia's Settings window live in `~/.local/state/noctalia/settings.toml`, which the script never touches.
 
 ## Adjust for your machine
 
@@ -265,8 +286,18 @@ Exceptions:
 2. Copy the contents of `~/.dotfiles-backup/<timestamp>/` back into `$HOME`.
 3. If you had no Noctalia service before, run `systemctl --user disable noctalia.service`.
 
+## Contributing
+
+Pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for how to open one, and [SECURITY.md](SECURITY.md) to report a security problem privately.
+
 ## Credits
 
 - [Noctalia](https://github.com/noctalia-dev/noctalia), the Wayland shell.
 - [niri](https://github.com/YaLTeR/niri), the scrollable-tiling compositor.
 - [Caelestia](https://github.com/caelestia-dots/shell), the inspiration for the hover dashboard, the vertical OSD and the animation curves.
+
+## Star history
+
+<a href="https://star-history.com/#Rakhulsr/clean&Date">
+  <img alt="Star history chart" src="https://api.star-history.com/svg?repos=Rakhulsr/clean&type=Date">
+</a>
