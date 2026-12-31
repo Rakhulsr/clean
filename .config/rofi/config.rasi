@@ -1,0 +1,15 @@
+configuration {
+    modi: "drun,calc:~/.config/scripts/rofi/calc.sh,emoji:~/.config/scripts/rofi/emoji.sh,files:~/.config/scripts/rofi/files.sh,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    display-drun: "Apps";
+    display-calc: "Calc";
+    display-emoji: "Emoji";
+    display-files: "Files";
+    display-window: "Windows";
+    drun-display-format: "<b>{name}</b>\n<span size='small' alpha='70%'>{comment}</span>";
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+@theme "~/.config/rofi/noctalia-base.rasi"

@@ -1,0 +1,46 @@
+@import "launcher.rasi"
+
+configuration {
+    drun-display-format: "{name}";
+    kb-row-left: "Left";
+    kb-row-right: "Right";
+    kb-move-char-back: "Control+b";
+    kb-move-char-forward: "Control+f";
+}
+
+window {
+    width: 900px;
+    border-radius: 24px;
+}
+
+mainbox {
+    padding: 22px;
+    spacing: 18px;
+    children: [ inputbar, listview ];
+}
+
+listview {
+    columns: 6;
+    lines: 3;
+    flow: horizontal;
+    fixed-columns: true;
+    fixed-height: true;
+    spacing: 10px;
+}
+
+element {
+    orientation: vertical;
+    padding: 16px 6px 12px 6px;
+    spacing: 10px;
+    border-radius: 18px;
+}
+
+element-icon {
+    size: 56px;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    font: "JetBrainsMono Nerd Font Propo 9";
+}

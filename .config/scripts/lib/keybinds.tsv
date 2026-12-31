@@ -1,0 +1,60 @@
+section	Mod+Tab	Session
+section	Mod+A	Launcher & tools
+section	Mod+Return	Apps
+section	Mod+Q	Windows
+section	Mod+R	Columns
+section	Mod+Left	Focus
+section	Mod+Shift+Left	Move
+section	Mod+Shift+P	Monitors
+section	Mod+1	Workspaces
+section	Mod+WheelScrollDown	Scrolling
+section	Mod+Shift+S	Screenshots
+section	XF86AudioRaiseVolume	Media keys
+title	Mod+Grave	Focus previous workspace
+title	Mod+Shift+Escape	Turn shortcut inhibiting on or off
+title	Mod+Shift+O	Power off the monitors
+title	Mod+Shift+Slash	Niri's built-in hotkey overlay
+title	Mod+Ctrl+N	Next screen mode
+title	Mod+Shift+Space	Send window to the special workspace
+title	Mod+Ctrl+Space	Bring window back from the special workspace
+title	Mod+Shift+V	Clear clipboard history
+title	Mod+Alt+W	Random wallpaper
+title	Mod+Ctrl+W	Show / hide Waybar
+title	Mod+Shift+Return	Dropdown terminal (open / bring here / tuck away)
+title	Mod+Alt+Return	Secondary Terminal: Alacritty
+title	Mod+Alt+T	Terminal deck: fastfetch, cava, btop
+title	Mod+Shift+T	Switch focus between floating and tiled
+title	Mod+Ctrl+R	Reset window height
+title	Mod+Ctrl+C	Centre visible columns
+title	Mod+Ctrl+Minus	Shorten / heighten window by 2% (also Mod+Ctrl+Equal)
+title	Mod+Alt+Right	Next / previous tab in the column (Mod+Alt+Right/Left)
+title	Mod+Ctrl+Period	Pull next window into this column
+title	Mod+Shift+Period	Push window out of its column
+title	Mod+Shift+R	Cycle column width backwards
+title	Mod+Alt+R	Cycle window height
+title	Mod+Ctrl+D	Expand column to fill free space
+title	Mod+Shift+Tab	Window switcher (Rofi)
+title	Mod+Home	Focus first/last column (Home/End)
+title	Mod+F1	Focus next window
+title	Mod+Ctrl+Home	Move column to first/last (Mod+Ctrl+Home/End)
+title	Mod+Ctrl+Left	Focus monitor
+title	Mod+Ctrl+Shift+Left	Move column to monitor
+title	Mod+Page_Down	Workspace below/above (Page_Up/Down, or Mod+Shift+Wheel)
+title	Mod+Ctrl+Page_Down	Move column to workspace below/above
+title	Mod+WheelScrollDown	Scroll columns (Mod+Wheel)
+title	Mod+Shift+WheelScrollDown	Switch workspace (Mod+Shift+Wheel)
+title	Mod+Ctrl+WheelScrollDown	Move column left/right (Mod+Ctrl+Wheel)
+title	Mod+Ctrl+Shift+WheelScrollDown	Move column to workspace (Mod+Ctrl+Shift+Wheel)
+title	Mod+TouchpadScrollDown	Volume (Mod + two-finger scroll)
+title	Mod+Shift+TouchpadScrollDown	Brightness (Mod+Shift + two-finger scroll)
+title	Ctrl+Print	Screenshot of the window (also Mod+Ctrl+S)
+title	XF86AudioRaiseVolume	Volume up / down
+title	XF86AudioMute	Mute audio
+title	XF86AudioMicMute	Mute microphone
+title	XF86MonBrightnessUp	Brightness up / down
+title	XF86AudioPlay	Play / pause
+title	XF86AudioNext	Next / previous track
+title	Mod+Alt+Space	Play / pause
+title	Mod+Alt+N	Next track
+title	Mod+Alt+P	Previous track
+title	Mod+Shift+M	Mute audio

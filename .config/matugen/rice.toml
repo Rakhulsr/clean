@@ -1,0 +1,25 @@
+[config]
+
+[templates.waybar]
+input_path = '~/.config/matugen/templates/rice-gtk.css'
+output_path = '~/.config/waybar/colors.css'
+
+[templates.swaync]
+input_path = '~/.config/matugen/templates/rice-gtk.css'
+output_path = '~/.config/swaync/colors.css'
+
+[templates.swayosd]
+input_path = '~/.config/matugen/templates/rice-gtk.css'
+output_path = '~/.config/swayosd/colors.css'
+
+[templates.rofi]
+input_path = '~/.config/matugen/templates/rice-rofi.rasi'
+output_path = '~/.config/rofi/colors/noctalia.rasi'
+
+[templates.hypr]
+input_path = '~/.config/matugen/templates/rice-hypr.conf'
+output_path = '~/.config/hypr/hyprlock-colors.conf'
+
+[templates.niri]
+input_path = '~/.config/matugen/templates/rice-niri.kdl'
+output_path = '~/.config/niri/colors.kdl'

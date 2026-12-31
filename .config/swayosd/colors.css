@@ -1,0 +1,11 @@
+@define-color surface #1a1112;
+@define-color surface_container #271d1e;
+@define-color surface_container_high #312828;
+@define-color on_surface #f0dedf;
+@define-color on_surface_variant #d7c1c2;
+@define-color primary #ffb2b8;
+@define-color on_primary #561d25;
+@define-color outline_variant #524344;
+@define-color error #ffb4ab;
+@define-color on_error #690005;
+@define-color secondary_container #5c3f41;

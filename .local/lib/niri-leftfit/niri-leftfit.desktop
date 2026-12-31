@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Niri (no left gap)
+Comment=niri 26.12 without empty space on the left
+Exec=@HOME@/.local/lib/niri-leftfit/session
+Type=Application
+DesktopNames=niri

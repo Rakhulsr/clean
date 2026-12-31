@@ -1,0 +1,598 @@
+diff --git a/src/handlers/mod.rs b/src/handlers/mod.rs
+index 4e960f5..acd07fe 100644
+--- a/src/handlers/mod.rs
++++ b/src/handlers/mod.rs
+@@ -600,6 +600,12 @@ impl SessionLockHandler for State {
+     }
+ 
+     fn unlock(&mut self) {
++        if self.niri.is_locked() {
++            self.backend.with_primary_renderer(|renderer| {
++                self.niri.do_screen_transition(renderer, Some(100));
++            });
++        }
++
+         self.niri.unlock();
+         self.niri.activate_monitors(&mut self.backend);
+         self.niri.notify_activity();
+diff --git a/src/layout/scrolling.rs b/src/layout/scrolling.rs
+index 045722b..73bcf9f 100644
+--- a/src/layout/scrolling.rs
++++ b/src/layout/scrolling.rs
+@@ -68,6 +68,8 @@ pub struct ScrollingSpace<W: LayoutElement> {
+     /// View offset to restore after unfullscreening or unmaximizing.
+     view_offset_to_restore: Option<f64>,
+ 
++    allow_left_gap: bool,
++
+     /// Windows in the closing animation.
+     closing_windows: Vec<ClosingWindow>,
+ 
+@@ -330,6 +332,7 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+             view_offset: ViewOffset::Static(0.),
+             activate_prev_column_on_removal: None,
+             view_offset_to_restore: None,
++            allow_left_gap: false,
+             closing_windows: Vec::new(),
+             view_size,
+             working_area,
+@@ -707,11 +710,55 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+                 }
+             }
+             CenterFocusedColumn::Never => {
+-                self.compute_new_view_offset_for_column_fit(target_x, idx)
++                let offset = self.compute_new_view_offset_for_column_fit(target_x, idx);
++                match self.min_view_pos() {
++                    Some(min) => offset.max(min - self.column_x(idx)),
++                    None => offset,
++                }
+             }
+         }
+     }
+ 
++    fn min_view_pos(&self) -> Option<f64> {
++        if self.allow_left_gap
++            || self.columns.is_empty()
++            || self.is_centering_focused_column()
++            || self.options.layout.center_focused_column != CenterFocusedColumn::Never
++        {
++            return None;
++        }
++
++        let col = &self.columns[0];
++        let mode = col.sizing_mode();
++        if mode.is_fullscreen() {
++            return Some(0.);
++        }
++
++        let (area, gaps) = if mode.is_maximized() {
++            (self.parent_area, 0.)
++        } else {
++            (self.working_area, self.options.layout.gaps)
++        };
++        let padding = ((area.size.w - col.width()) / 2.).clamp(0., gaps);
++
++        Some(-padding - area.loc.x)
++    }
++
++    fn close_left_gap(&mut self, config: niri_config::Animation) {
++        if self.interactive_resize.is_some() || self.view_offset.is_gesture() {
++            return;
++        }
++
++        let Some(min) = self.min_view_pos() else {
++            return;
++        };
++
++        if self.target_view_pos() < min {
++            let idx = self.active_column_idx;
++            self.animate_view_offset_with_config(idx, min - self.column_x(idx), config);
++        }
++    }
++
+     fn animate_view_offset(&mut self, idx: usize, new_view_offset: f64) {
+         self.animate_view_offset_with_config(
+             idx,
+@@ -816,6 +863,10 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+             return;
+         }
+ 
++        if self.active_column_idx != idx {
++            self.allow_left_gap = false;
++        }
++
+         self.animate_view_offset_to_column_with_config(
+             None,
+             idx,
+@@ -1004,6 +1055,7 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+         anim_config: Option<niri_config::Animation>,
+     ) {
+         let was_empty = self.columns.is_empty();
++        self.allow_left_gap = false;
+ 
+         let idx = idx.unwrap_or_else(|| {
+             if was_empty {
+@@ -1056,6 +1108,8 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+                 anim_config.unwrap_or(self.options.animations.horizontal_view_movement.0);
+             self.activate_column_with_anim_config(idx, anim_config);
+             self.activate_prev_column_on_removal = prev_offset;
++        } else {
++            self.close_left_gap(config);
+         }
+     }
+ 
+@@ -1170,6 +1224,8 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+             }
+         }
+ 
++        self.close_left_gap(movement_config);
++
+         tile
+     }
+ 
+@@ -1209,6 +1265,7 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+ 
+         let column = self.columns.remove(column_idx);
+         self.data.remove(column_idx);
++        self.allow_left_gap = false;
+ 
+         // Stop interactive resize.
+         if let Some(resize) = &self.interactive_resize {
+@@ -1272,6 +1329,8 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+             );
+         }
+ 
++        self.close_left_gap(view_config);
++
+         column
+     }
+ 
+@@ -1434,6 +1493,13 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+                 // resizing windows not look janky.
+                 self.animate_view_offset_to_column_with_config(None, col_idx, None, config);
+             }
++        } else if offset != 0. {
++            let config = if ongoing_resize_anim {
++                self.options.animations.window_resize.anim
++            } else {
++                self.options.animations.horizontal_view_movement.0
++            };
++            self.close_left_gap(config);
+         }
+     }
+ 
+@@ -1712,6 +1778,8 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+             return;
+         }
+ 
++        self.allow_left_gap = false;
++
+         let current_col_x = self.column_x(self.active_column_idx);
+         let next_col_x = self.column_x(self.active_column_idx + 1);
+ 
+@@ -2249,6 +2317,8 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+             return;
+         }
+ 
++        self.allow_left_gap = true;
++
+         self.animate_view_offset_to_column_centered(
+             None,
+             self.active_column_idx,
+@@ -2331,6 +2401,8 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+         let col = &mut self.columns[self.active_column_idx];
+         cancel_resize_for_column(&mut self.interactive_resize, col);
+ 
++        self.allow_left_gap = true;
++
+         let free_space = working_w - width_taken + gap;
+         let new_view_x = leftmost_col_x.unwrap() - free_space / 2. - working_x;
+ 
+@@ -3467,6 +3539,12 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+                         && (right < current_view_pos || snap.view_pos <= right)
+                 });
+             }
++
++            if self.options.layout.center_focused_column == CenterFocusedColumn::Never {
++                if let Some(first) = leftmost_snap {
++                    snapping_points.retain(|snap| first <= snap.view_pos);
++                }
++            }
+         }
+ 
+         // Find the closest snapping point.
+@@ -3559,6 +3637,7 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+         }
+ 
+         self.active_column_idx = new_col_idx;
++        self.allow_left_gap = false;
+ 
+         let target_view_offset = target_snap.view_pos - new_col_x;
+ 
+@@ -3717,6 +3796,8 @@ impl<W: LayoutElement> ScrollingSpace<W> {
+         }
+ 
+         self.interactive_resize = None;
++
++        self.close_left_gap(self.options.animations.horizontal_view_movement.0);
+     }
+ 
+     pub fn refresh(&mut self, is_active: bool, is_focused: bool) {
+diff --git a/src/layout/tests.rs b/src/layout/tests.rs
+index 6f7ded7..f82bdb1 100644
+--- a/src/layout/tests.rs
++++ b/src/layout/tests.rs
+@@ -17,6 +17,7 @@ use super::*;
+ 
+ mod animations;
+ mod fullscreen;
++mod left_gap;
+ 
+ impl<W: LayoutElement> Default for Layout<W> {
+     fn default() -> Self {
+@@ -41,6 +42,8 @@ struct TestWindowInner {
+     is_windowed_fullscreen: Cell<bool>,
+     is_pending_windowed_fullscreen: Cell<bool>,
+     animate_next_configure: Cell<bool>,
++    interactive_resize: Cell<Option<InteractiveResizeData>>,
++    pending_interactive_resize: Cell<Option<InteractiveResizeData>>,
+     animation_snapshot: RefCell<Option<LayoutElementRenderSnapshot>>,
+     rules: ResolvedWindowRules,
+ }
+@@ -93,6 +96,8 @@ impl TestWindow {
+             is_windowed_fullscreen: Cell::new(false),
+             is_pending_windowed_fullscreen: Cell::new(false),
+             animate_next_configure: Cell::new(false),
++            interactive_resize: Cell::new(None),
++            pending_interactive_resize: Cell::new(None),
+             animation_snapshot: RefCell::new(None),
+             rules: params.rules.unwrap_or_default(),
+         }))
+@@ -135,6 +140,12 @@ impl TestWindow {
+ 
+         self.0.animate_next_configure.set(false);
+ 
++        let resize = self.0.pending_interactive_resize.get();
++        let edges = |x: Option<InteractiveResizeData>| x.map(|x| x.edges);
++        if edges(self.0.interactive_resize.replace(resize)) != edges(resize) {
++            changed = true;
++        }
++
+         if self.0.sizing_mode.get() != self.0.pending_sizing_mode.get() {
+             self.0.sizing_mode.set(self.0.pending_sizing_mode.get());
+             changed = true;
+@@ -271,14 +282,16 @@ impl LayoutElement for TestWindow {
+         self.0.animation_snapshot.take()
+     }
+ 
+-    fn set_interactive_resize(&mut self, _data: Option<InteractiveResizeData>) {}
++    fn set_interactive_resize(&mut self, data: Option<InteractiveResizeData>) {
++        self.0.pending_interactive_resize.set(data);
++    }
+ 
+     fn cancel_interactive_resize(&mut self) {}
+ 
+     fn on_commit(&mut self, _serial: Serial) {}
+ 
+     fn interactive_resize_data(&self) -> Option<InteractiveResizeData> {
+-        None
++        self.0.interactive_resize.get()
+     }
+ 
+     fn is_urgent(&self) -> bool {
+@@ -4756,8 +4769,8 @@ fn swap_without_focus_keeps_wide_window_in_view() {
+ 
+     assert_snapshot!(ws.view_size().w, @"1280");
+     // These need to end up between 0 and view width.
+-    assert_snapshot!(pos.x, @"264");
+-    assert_snapshot!(pos.x + tile.animated_tile_size().w, @"1264");
++    assert_snapshot!(pos.x, @"132");
++    assert_snapshot!(pos.x + tile.animated_tile_size().w, @"1132");
+ }
+ 
+ fn parent_id_causes_loop(layout: &Layout<TestWindow>, id: usize, mut parent_id: usize) -> bool {
+diff --git a/src/layout/tests/left_gap.rs b/src/layout/tests/left_gap.rs
+new file mode 100644
+index 0000000..431c6ed
+--- /dev/null
++++ b/src/layout/tests/left_gap.rs
+@@ -0,0 +1,299 @@
++use super::*;
++
++const GAPS: f64 = 16.;
++
++fn half(id: usize) -> Vec<Op> {
++    width(id, 0.5)
++}
++
++fn width(id: usize, proportion: f64) -> Vec<Op> {
++    vec![
++        Op::AddWindow {
++            params: TestWindowParams::new(id),
++        },
++        Op::SetColumnWidth(SizeChange::SetProportion(proportion * 100.)),
++        Op::Communicate(id),
++        Op::CompleteAnimations,
++    ]
++}
++
++fn swipe(delta: f64) -> Vec<Op> {
++    vec![
++        Op::ViewOffsetGestureBegin {
++            output_idx: 1,
++            workspace_idx: None,
++            is_touchpad: true,
++        },
++        Op::ViewOffsetGestureUpdate {
++            delta,
++            timestamp: Duration::from_millis(100),
++            is_touchpad: true,
++        },
++        Op::ViewOffsetGestureEnd {
++            is_touchpad: Some(true),
++        },
++        Op::CompleteAnimations,
++    ]
++}
++
++fn run(steps: impl IntoIterator<Item = Vec<Op>>) -> Layout<TestWindow> {
++    let ops = [Op::AddOutput(1)]
++        .into_iter()
++        .chain(steps.into_iter().flatten());
++    check_ops(ops)
++}
++
++fn first_x(layout: &Layout<TestWindow>) -> f64 {
++    -layout
++        .active_workspace()
++        .unwrap()
++        .scrolling()
++        .target_view_pos()
++}
++
++#[track_caller]
++fn assert_left(layout: &Layout<TestWindow>) {
++    let x = first_x(layout);
++    assert!(x <= GAPS + 0.5, "left gap: first column is at x = {x}");
++}
++
++#[test]
++fn swipe_single_window() {
++    for delta in [-2000., -900., -500., -200., 200., 500., 900., 2000.] {
++        assert_left(&run([half(1), swipe(delta)]));
++    }
++}
++
++#[test]
++fn swipe_past_first_of_three() {
++    for delta in [-3000., -2000., -900., -500., -200.] {
++        let layout = run([
++            half(1),
++            half(2),
++            half(3),
++            vec![Op::FocusColumnFirst, Op::CompleteAnimations],
++            swipe(delta),
++        ]);
++        assert_left(&layout);
++    }
++}
++
++#[test]
++fn swipe_two_narrow_windows() {
++    for delta in [-2000., -500., 500., 2000.] {
++        assert_left(&run([width(1, 0.2), width(2, 0.3), swipe(delta)]));
++    }
++}
++
++#[test]
++fn close_unfocused_left_window() {
++    let layout = run([
++        half(1),
++        half(2),
++        vec![Op::CloseWindow(1), Op::CompleteAnimations],
++    ]);
++    assert_left(&layout);
++}
++
++#[test]
++fn shrink_unfocused_left_window() {
++    let layout = run([
++        half(1),
++        half(2),
++        vec![
++            Op::SetWindowWidth {
++                id: Some(1),
++                change: SizeChange::SetProportion(20.),
++            },
++            Op::Communicate(1),
++            Op::CompleteAnimations,
++        ],
++    ]);
++    assert_left(&layout);
++}
++
++#[test]
++fn drag_left_edge_of_first_window() {
++    let layout = run([
++        half(1),
++        vec![
++            Op::InteractiveResizeBegin {
++                window: 1,
++                edges: ResizeEdge::LEFT,
++            },
++            Op::Refresh { is_active: true },
++            Op::InteractiveResizeUpdate {
++                window: 1,
++                dx: 300.,
++                dy: 0.,
++            },
++            Op::Communicate(1),
++            Op::InteractiveResizeEnd { window: 1 },
++            Op::Refresh { is_active: true },
++            Op::Communicate(1),
++            Op::CompleteAnimations,
++        ],
++    ]);
++    assert_left(&layout);
++}
++
++#[test]
++fn centering_is_kept_until_the_layout_changes() {
++    let centered = [
++        width(1, 0.4),
++        vec![
++            Op::CenterColumn,
++            Op::CompleteAnimations,
++            Op::Communicate(1),
++            Op::Refresh { is_active: true },
++            Op::CompleteAnimations,
++        ],
++    ];
++    let layout = run(centered.clone());
++    assert!(first_x(&layout) > 300., "{}", first_x(&layout));
++
++    assert_left(&run(centered.into_iter().chain([width(2, 0.2)])));
++}
++
++#[test]
++fn single_centered_window_then_fill_left() {
++    let options = Options {
++        layout: niri_config::Layout {
++            always_center_single_column: true,
++            ..Default::default()
++        },
++        ..Default::default()
++    };
++    let ops = |steps: Vec<Vec<Op>>| {
++        [Op::AddOutput(1)]
++            .into_iter()
++            .chain(steps.into_iter().flatten())
++            .collect::<Vec<_>>()
++    };
++
++    let layout = check_ops_with_options(options.clone(), ops(vec![width(1, 0.2)]));
++    assert!(first_x(&layout) > 300.);
++    let layout = check_ops_with_options(options, ops(vec![width(1, 0.2), width(2, 0.3)]));
++    assert_left(&layout);
++}
++
++#[test]
++fn opening_next_window_moves_the_view_once() {
++    let mut layout = run([width(1, 0.2), vec![Op::CenterColumn, Op::CompleteAnimations]]);
++    check_ops_on_layout(
++        &mut layout,
++        [Op::AddWindow {
++            params: TestWindowParams::new(2),
++        }],
++    );
++    let mut last = f64::MAX;
++    for _ in 0..80 {
++        let x = -layout.active_workspace().unwrap().scrolling().view_pos();
++        assert!(x <= last + 0.5, "view went back: {last} -> {x}");
++        last = x;
++        check_ops_on_layout(&mut layout, [Op::AdvanceAnimations { msec_delta: 16 }]);
++    }
++    assert_left(&layout);
++}
++
++fn active_visible(layout: &Layout<TestWindow>) -> bool {
++    let ws = layout.active_workspace().unwrap();
++    let view_width = ws.view_size().w;
++    let active = ws.active_window().map(|win| *win.id());
++    ws.floating_is_active()
++        || ws
++            .tiles_with_render_positions()
++            .filter(|(tile, _, _)| Some(*tile.window().id()) == active)
++            .all(|(tile, pos, _)| {
++                let width = tile.animated_tile_size().w;
++                width > view_width || (-0.5 <= pos.x && pos.x + width <= view_width + 0.5)
++            })
++}
++
++fn redraw_active(layout: &mut Layout<TestWindow>) {
++    let active = layout
++        .active_workspace()
++        .unwrap()
++        .active_window()
++        .map(|win| *win.id());
++    if let Some(id) = active {
++        layout.update_window(&id, None);
++        check_ops_on_layout(layout, [Op::CompleteAnimations]);
++    }
++}
++
++#[test]
++fn closing_the_middle_window_shows_the_next_one() {
++    let mut layout = run([
++        width(3, 0.82),
++        width(2, 0.05),
++        vec![Op::MoveColumnLeft { focus: true }],
++        width(1, 0.83),
++        vec![
++            Op::MoveColumnLeft { focus: true },
++            Op::FocusColumnRight,
++            Op::CloseWindow(2),
++            Op::CompleteAnimations,
++        ],
++    ]);
++    println!("visible before redraw: {}", active_visible(&layout));
++    redraw_active(&mut layout);
++    println!("visible after redraw: {}", active_visible(&layout));
++    assert!(active_visible(&layout));
++}
++
++fn arbitrary_step() -> impl Strategy<Value = Vec<Op>> {
++    let id = 1..=5usize;
++    prop_oneof![
++        4 => (id.clone(), 0.05..1.0f64).prop_map(|(id, w)| width(id, w)),
++        2 => id.clone().prop_map(|id| vec![Op::CloseWindow(id)]),
++        3 => id.clone().prop_map(|id| vec![Op::FocusWindow(id)]),
++        1 => Just(vec![Op::FocusColumnLeft]),
++        1 => Just(vec![Op::FocusColumnRight]),
++        1 => any::<bool>().prop_map(|focus| vec![Op::MoveColumnLeft { focus }]),
++        1 => any::<bool>().prop_map(|focus| vec![Op::MoveColumnRight { focus }]),
++        1 => any::<bool>().prop_map(|focus| vec![Op::MoveColumnToFirst { focus }]),
++        2 => (id.clone(), 5.0..100.0f64).prop_map(|(id, w)| vec![Op::SetWindowWidth {
++            id: Some(id),
++            change: SizeChange::SetProportion(w),
++        }]),
++        1 => Just(vec![Op::SwitchPresetColumnWidth]),
++        1 => Just(vec![Op::MaximizeColumn]),
++        1 => Just(vec![Op::ExpandColumnToAvailableWidth]),
++        1 => id.clone().prop_map(|id| vec![Op::MaximizeWindowToEdges { id: Some(id) }]),
++        1 => id.clone().prop_map(|id| vec![Op::FullscreenWindow(id)]),
++        1 => id.clone().prop_map(|id| vec![Op::ToggleWindowFloating { id: Some(id) }]),
++        1 => id.clone().prop_map(|id| vec![Op::ConsumeOrExpelWindowLeft { id: Some(id) }]),
++        1 => id.clone().prop_map(|id| vec![Op::ConsumeOrExpelWindowRight { id: Some(id) }]),
++        1 => Just(vec![Op::ToggleColumnTabbedDisplay]),
++        4 => (-4000.0..4000.0f64).prop_map(swipe),
++        2 => (id, arbitrary_resize_edge(), -900.0..900.0f64).prop_map(|(window, edges, dx)| vec![
++            Op::InteractiveResizeBegin { window, edges },
++            Op::Refresh { is_active: true },
++            Op::InteractiveResizeUpdate { window, dx, dy: 0. },
++            Op::Communicate(window),
++            Op::InteractiveResizeEnd { window },
++            Op::Refresh { is_active: true },
++        ]),
++    ]
++}
++
++proptest! {
++    #![proptest_config(ProptestConfig { cases: 3000, ..ProptestConfig::default() })]
++
++    #[test]
++    fn never_a_left_gap(steps in proptest::collection::vec(arbitrary_step(), 1..25)) {
++        let mut layout = run([]);
++        for step in steps {
++            let what = format!("{step:?}");
++            check_ops_on_layout(&mut layout, step);
++            check_ops_on_layout(&mut layout, (1..=5).map(Op::Communicate));
++            check_ops_on_layout(&mut layout, [Op::CompleteAnimations]);
++            let x = first_x(&layout);
++            prop_assert!(x <= GAPS + 0.5, "first column at x = {x} after {what}");
++
++            redraw_active(&mut layout);
++            prop_assert!(active_visible(&layout), "active window off-screen after {what}");
++        }
++    }
++}

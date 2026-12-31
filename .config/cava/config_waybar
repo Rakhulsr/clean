@@ -1,0 +1,28 @@
+[general]
+bars = 15
+autosens = 1
+sensitivity = 100
+framerate = 30
+
+[input]
+method = pipewire
+source = auto
+
+[output]
+channels = mono
+reverse = 0
+method = raw
+raw_target = /dev/stdout
+data_format = ascii
+ascii_max_range = 7
+
+[smoothing]
+noise_reduction = 70
+
+
+[eq]
+1 = 1
+2 = 1
+3 = 1
+4 = 1
+5 = 1

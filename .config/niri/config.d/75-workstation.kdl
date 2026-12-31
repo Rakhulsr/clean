@@ -1,0 +1,7 @@
+binds {
+    Mod+O hotkey-overlay-title="Workstation: pick a folder and its tools" repeat=false { spawn-sh "$HOME/.config/scripts/workstation.sh"; }
+    Mod+N hotkey-overlay-title="Quick note" repeat=false { spawn-sh "$HOME/.config/scripts/note.sh"; }
+    Mod+X hotkey-overlay-title="Copy text from the screen" repeat=false { spawn-sh "$HOME/.config/scripts/ocr.sh"; }
+    Mod+M hotkey-overlay-title="Calculator and unit converter" repeat=false { spawn-sh "pkill -x rofi || rofi -show calc"; }
+    Mod+Shift+F hotkey-overlay-title="Focus timer: start / skip / stop" repeat=false { spawn-sh "$HOME/.config/scripts/focus-timer.sh"; }
+}

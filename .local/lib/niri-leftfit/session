@@ -1,0 +1,14 @@
+#!/bin/sh
+dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/systemd/user/niri.service.d"
+cleanup() {
+    rm -f "$dir/leftfit.conf"
+    systemctl --user daemon-reload
+}
+if ! systemctl --user -q is-active niri.service; then
+    mkdir -p "$dir"
+    printf '[Service]\nExecStart=\nExecStart=%s/.local/lib/niri-leftfit/launch %s\n' "$HOME" "$$" >"$dir/leftfit.conf"
+    systemctl --user daemon-reload
+    trap cleanup EXIT
+    trap 'exit 1' HUP INT TERM
+fi
+/usr/bin/niri-session

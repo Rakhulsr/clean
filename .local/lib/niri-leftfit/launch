@@ -1,0 +1,6 @@
+#!/bin/sh
+bin="$HOME/.local/lib/niri-leftfit/niri"
+if kill -0 "$1" 2>/dev/null && "$bin" --version >/dev/null 2>&1; then
+    exec "$bin" --session
+fi
+exec niri --session

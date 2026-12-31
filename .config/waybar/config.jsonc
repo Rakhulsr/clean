@@ -1,0 +1,71 @@
+[
+  {
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "reload_style_on_change": true,
+    "on-sigusr1": "hide",
+    "margin-top": 8,
+    "margin-left": 8,
+    "margin-right": 8,
+    "spacing": 8,
+    "include": [
+      "~/.config/waybar/modules.json"
+    ],
+    "modules-left": [
+      "group/nav",
+      "niri/workspaces#apps"
+    ],
+    "modules-center": [
+      "group/time"
+    ],
+    "modules-right": [
+      "group/tools",
+      "group/status"
+    ],
+    "output": "eDP-1",
+    "niri/workspaces": {
+      "format": "{icon}",
+      "on-click": "activate",
+      "format-icons": {
+        "special": "󰓎",
+        "wall": "",
+        "3": "1",
+        "4": "2",
+        "5": "3",
+        "6": "4",
+        "7": "5",
+        "8": "6",
+        "9": "7",
+        "10": "8",
+        "11": "9"
+      }
+    }
+  },
+  {
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "reload_style_on_change": true,
+    "on-sigusr1": "hide",
+    "margin-top": 8,
+    "margin-left": 8,
+    "margin-right": 8,
+    "spacing": 8,
+    "include": [
+      "~/.config/waybar/modules.json"
+    ],
+    "modules-left": [
+      "group/nav",
+      "niri/workspaces#apps"
+    ],
+    "modules-center": [
+      "group/time"
+    ],
+    "modules-right": [
+      "group/tools",
+      "group/status"
+    ],
+    "output": "!eDP-1"
+  }
+]

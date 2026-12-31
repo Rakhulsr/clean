@@ -1,0 +1,74 @@
+workspace "special" {
+    open-on-output "eDP-1"
+}
+
+workspace "wall" {
+    open-on-output "eDP-1"
+}
+
+layout {
+    background-color "transparent"
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+
+    preset-window-heights {
+        proportion 0.5
+        proportion 1.0
+    }
+
+    default-column-width {
+        proportion 0.5
+    }
+
+    border {
+        off
+    }
+
+    tab-indicator {
+        position "left"
+        width 4
+        gap 6
+        length total-proportion=0.6
+        corner-radius 4
+        gaps-between-tabs 4
+        hide-when-single-tab
+    }
+
+    shadow {
+        on
+        softness 20
+        spread 2
+        offset x=0 y=4
+        color "#00000060"
+    }
+
+    struts {}
+}
+
+overview {
+    zoom 0.75
+    workspace-shadow {
+        off
+    }
+}
+
+recent-windows {
+    open-delay-ms 120
+    debounce-ms 750
+
+    highlight {
+        padding 14
+        corner-radius 12
+    }
+
+    previews {
+        max-height 520
+        max-scale 0.55
+    }
+}

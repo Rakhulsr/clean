@@ -1,0 +1,29 @@
+@import "settings.rasi"
+
+window { width: 900px; }
+
+listview {
+    columns: 5;
+    lines: 3;
+    flow: horizontal;
+    spacing: 12px;
+}
+
+element {
+    orientation: vertical;
+    padding: 12px;
+    spacing: 8px;
+    children: [ element-icon, element-text ];
+}
+
+element-icon {
+    enabled: true;
+    size: 132px;
+    border-radius: 66px;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    font: "JetBrainsMono Nerd Font Propo 9";
+}

@@ -1,0 +1,26 @@
+layer-rule {
+    match namespace="^awww-daemon$"
+    place-within-backdrop true
+}
+
+layer-rule {
+    match namespace="^rofi$"
+    match namespace="^swaync-notification-window$"
+    match namespace="^swayosd$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+layer-rule {
+    match namespace="^swayosd$"
+    geometry-corner-radius 30
+}
+
+blur {
+    passes 2
+    offset 3.0
+    noise 0.015
+    saturation 1.1
+}

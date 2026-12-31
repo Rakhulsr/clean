@@ -1,0 +1,13 @@
+@import "colors/noctalia.rasi"
+* { font: "Adwaita Sans 11"; background-color: transparent; text-color: @on-surface; }
+window { width: 834px; location: center; anchor: center; background-color: @surface; border: 1px;
+         border-color: @outline-variant; border-radius: 12px; padding: 13px; }
+mainbox { children: [ listview ]; }
+listview { columns: 5; lines: 1; spacing: 12px; fixed-columns: true; scrollbar: false; }
+element { orientation: vertical; padding: 28px 4px 24px; spacing: 14px; children: [ element-icon, element-text ]; border: 1px; border-color: @outline-variant;
+          border-radius: 8px; background-color: @surface-container; }
+element-icon { size: 26px; horizontal-align: 0.5; }
+element-text { horizontal-align: 0.5; text-color: inherit; }
+element selected.normal { border-color: @primary; background-color: @secondary-container; }
+element normal.urgent, element alternate.urgent { background-color: @error; text-color: @on-error; }
+element selected.urgent { background-color: @error; text-color: @on-error; border-color: @on-surface; }
