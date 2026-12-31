@@ -9,7 +9,7 @@ A niri 26.12 desktop on Arch Linux with Waybar, Rofi, SwayNC, SwayOSD and hyprlo
 - A searchable shortcut panel (`Mod+/`) built from the niri bind files
 - A workstation picker (`Mod+O`): choose a folder and the tools to open with it
 - A special workspace on `Mod+Space`, out of reach of swipe gestures
-- `Mod+Y` switches the workspace between scrolling, dwindle, master and stacking, without animations. niri cannot nest splits, so dwindle is two balanced columns and needs four windows
+- `Mod+Y` switches the workspace between scrolling, dwindle, master and stacking. niri cannot nest splits, so dwindle is two balanced columns and needs four windows
 - Screen modes, gaming mode, zen mode, focus timer, clipboard history, OCR, screen recording
 - An optional niri patch that keeps the empty space on the left of the first column closed
 
