@@ -54,6 +54,7 @@ binds {
     Mod+Comma hotkey-overlay-title="Consume or expel window left/right" { consume-or-expel-window-left; }
     Mod+Period hotkey-overlay-title=null { consume-or-expel-window-right; }
 
+    Mod+Y hotkey-overlay-title="Next layout: scrolling, dwindle, master, stacking" repeat=false { spawn-sh "$HOME/.config/scripts/layout.sh"; }
     Mod+G hotkey-overlay-title="Tabbed column: stack windows as tabs" { toggle-column-tabbed-display; }
     Mod+Alt+Right hotkey-overlay-title=null { focus-window-down; }
     Mod+Alt+Left hotkey-overlay-title=null { focus-window-up; }

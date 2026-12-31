@@ -27,4 +27,5 @@ include optional=true "zen.kdl"
 include optional=true "gaming.kdl"
 include optional=true "picker.kdl"
 include optional=true "special.kdl"
+include optional=true "layout.kdl"
 

@@ -1,5 +1,5 @@
 [general]
-bars = 15
+bars = 16
 autosens = 1
 sensitivity = 100
 framerate = 30
@@ -9,7 +9,7 @@ method = pipewire
 source = auto
 
 [output]
-channels = mono
+channels = stereo
 reverse = 0
 method = raw
 raw_target = /dev/stdout
