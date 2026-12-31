@@ -3,7 +3,7 @@
     min-height: 0; box-shadow: none; text-shadow: none; }
 window#waybar { background: transparent; color: @on_surface; }
 #nav, #tools, #status { background: @surface; border-radius: 12px; padding: 0 10px; }
-#time { background: @surface; border-radius: 12px; padding: 0; }
+#time { background: @surface; border-radius: 12px; padding: 0; border: solid transparent; border-width: 0 1px; background-clip: padding-box; }
 #mpris { margin: 0 12px; }
 #custom-cava { margin-right: 12px; }
 #nav { padding: 0 8px 0 12px; }
